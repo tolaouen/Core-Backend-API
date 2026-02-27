@@ -1,0 +1,9 @@
+fastapi[standard]
+uvicorn
+sqlalchemy
+python-jose[cryptography]
+bcrypt
+pydantic-settings
+psycopg2-binary
+python-dotenv
+pydantic
