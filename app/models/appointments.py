@@ -1,5 +1,4 @@
-from sqlalchemy import Integer, String, Column, DateTime, ForeignKey
-from datetime import datetime
+from sqlalchemy import Integer, String, Column, Date, ForeignKey, Time
 from sqlalchemy.orm import relationship
 
 class Appointment:
@@ -12,8 +11,11 @@ class Appointment:
     departement_id = Column(Integer, ForeignKey("department.id"), nullable=False)
 
     reason = Column(String(255), default=None, nullable=False)
-    status = Column(String(20), default="scheduled", nullable=False)
-    appointment_date = Column(DateTime, default=datetime.utcnow())
+    appointment_date = Column(Date, nullable=False)
+
+    time_start = Column(Time, nullable=False)
+    time_end = Column(Time, nullable=False)
+
 
     doctor = relationship("Doctor", back_populates="appointments")
     patient = relationship("Patient", back_populates="appointments")

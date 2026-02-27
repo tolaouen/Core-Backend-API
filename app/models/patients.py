@@ -1,8 +1,13 @@
 from sqlalchemy import Integer, String, Column, DateTime, ForeignKey
 from datetime import datetime
 from sqlalchemy.orm import relationship
+from app.databases.db import Base
+from enum import Enum
+from app.modules.selectSchemas import GenderStatus, BloodType
 
-class Patient:
+
+
+class Patient(Base):
     __tablename__ = "patients"
 
     id = Column(Integer, primary_key=True, unique=True)
@@ -12,9 +17,9 @@ class Patient:
     symptoms_id = Column(Integer, ForeignKey("symptoms.id"), nullable=True)
     relations_id = Column(Integer, ForeignKey("relations.id"), nullable=True)
     
-    gender = Column(String(10), default=None, nullable=False)
-    date_of_birth = Column(DateTime, default=datetime.utcnow())
-    blood_type = Column(String(10), default=None, nullable=False)
+    gender = Column(Enum(GenderStatus), default=None)
+    blood_type = Column(Enum(BloodType), default=None)
+    date_of_birth = Column(DateTime, default=datetime.utcnow)
     address = Column(String(255), default=None, nullable=False)
 
     entry_date = Column(DateTime, default=datetime.utcnow())

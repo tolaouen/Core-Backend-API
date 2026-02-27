@@ -1,24 +1,27 @@
-from app.databases.db import Base
+from pydantic import BaseModel, Field
 from datetime import datetime
-from app.models.doctors import Doctor
+from typing import Optional
 
-
-class DoctorBase(Base):
-    specialization: str
-    experience_years: int
-    department_id: int  
+class DoctorBase(BaseModel):
+    specialization: str = Field(min_length=3, max_length=120)
+    experience_years: int = Field(ge=0)
+    license_number: Optional [str] = None
+    started_at: Optional[datetime] = None
 
 class DoctorCreate(DoctorBase):
     user_id: int
-    name: str
-    license_number: str
+    department_id: int 
+
+class DoctorUpdate(DoctorBase):
+    specialization: Optional[str] = None
+    experience_years: Optional[int] = None
+    license_number: Optional[str] = None
+    started_at: Optional[datetime] = None
 
 class DoctorRead(DoctorBase):
     id: int
-    user_id: int
-    name: str
-    license_number: str
-    created_at: datetime
+    user_id: int 
+    department_id: int 
 
     class Config:
         orm_mode = True

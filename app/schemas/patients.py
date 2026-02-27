@@ -1,20 +1,28 @@
-from app.databases.db import Base
+from pydantic import BaseModel, Field
+from typing import Optional
 from datetime import datetime
-from app.models.pantients import Patient
+from app.modules.selectSchemas import GenderStatus, BloodType
 
-class PatientBase(Base):
-    gender: str
-    date_of_birth: datetime
-    blood_type: str
-    address: str
-    entry_date: datetime
-    end_date: datetime      
-
-
+class PatientBase(BaseModel):
+    gender: GenderStatus = None
+    date_of_birth: Optional[datetime] = None
+    blood_type: BloodType = None
+    address: str = Field(min_length=3, max_length=255)
+    entry_date: Optional[datetime] = None
+    end_date: Optional[datetime] = None
+    
+# Create Patient Database
 class PatientCreate(PatientBase):
     user_id: int
     symptoms_id: int = None
     relations_id: int = None    
+
+class PatientUpdate(PatientBase):
+    gender: Optional[GenderStatus] = None
+    date_of_birth: Optional[datetime] = None
+    blood_type: Optional[BloodType] = None
+    address: Optional[str] = None
+
 
 class PatientRead(PatientBase):
     id: int

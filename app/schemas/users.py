@@ -1,22 +1,34 @@
-from pydantic import EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
-from app.databases.db import Base
+from typing import Optional
 
-
-class UserBase(Base):
-    name: str
+class UserBase(BaseModel):
+    name: str = Field(min_length=3, max_length=90)
     email: EmailStr
-    full_name: str
-    date_of_birth: datetime
-    role: str
-    phone: str
+    full_name: str = Field(min_length=3, max_length=120)
+    date_of_birth: Optional[datetime]
+    phone: Optional[str] = Field(max_length=120)
+    created_at: Optional[datetime] = None
 
 class UserCreate(UserBase):
-    password: str   
+    password: str = Field(min_length=6)
     role_id: int
 
+class UserUpdate(UserBase):
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    full_name: Optional[str] = None
+    date_of_birth: Optional[datetime] = None
+    phone: Optional[str] = None
+    password: Optional[str] = None
+    role_id: Optional[int] = None
+    is_active: Optional[bool] = None
+    updated_at: Optional[datetime] = None
+
+
+
 class UserRead(UserBase):
-    id: int
+    id: int 
     role_id: int
     is_active: bool
     created_at: datetime
