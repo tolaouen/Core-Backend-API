@@ -31,6 +31,7 @@ class BloodType(str, Enum):
 class DepartmentStatus(str, Enum):
     busy = "Busy"
     free = "Free"
+    closed = "Closed"
 
 class RoomType(str, Enum):
     vip = "VIP"
