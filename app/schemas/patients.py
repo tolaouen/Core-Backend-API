@@ -4,6 +4,7 @@ from datetime import datetime
 from app.modules.selectSchemas import GenderStatus, BloodType
 
 class PatientBase(BaseModel):
+    full_name: str = Field(min_length=3, max_length=90)
     gender: GenderStatus = None
     date_of_birth: Optional[datetime] = None
     blood_type: BloodType = None
@@ -18,11 +19,11 @@ class PatientCreate(PatientBase):
     relations_id: int = None    
 
 class PatientUpdate(PatientBase):
+    full_name: Optional[str] = None
     gender: Optional[GenderStatus] = None
     date_of_birth: Optional[datetime] = None
     blood_type: Optional[BloodType] = None
     address: Optional[str] = None
-
 
 class PatientRead(PatientBase):
     id: int

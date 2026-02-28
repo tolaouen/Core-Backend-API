@@ -11,6 +11,7 @@ class Doctor(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     department_id = Column(Integer, ForeignKey("department.id"), nullable=False)
     
+    full_name = Column(String(120), nullable=False)
     specialization = Column(String(120), default=None, nullable=False)
     license_number = Column(String(90), unique=True, nullable=False)
     experience_years = Column(Integer, default=0, nullable=False)
