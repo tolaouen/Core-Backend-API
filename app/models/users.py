@@ -10,7 +10,7 @@ class User(Base):
 
     role_id = Column(Integer, ForeignKey("roles.id"), nullable=False)
 
-    name = Column(String(90), nullable=False)
+    username = Column(String(90), nullable=False)
     email = Column(String(120), unique=True, nullable=False)
     full_name = Column(String(120), nullable=False)
 

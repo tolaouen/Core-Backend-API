@@ -3,6 +3,7 @@ from datetime import datetime
 from typing import Optional
 
 class DoctorBase(BaseModel):
+    full_name: str = Field(min_length=3, max_length=120)
     specialization: str = Field(min_length=3, max_length=120)
     experience_years: int = Field(ge=0)
     license_number: Optional [str] = None
@@ -13,6 +14,7 @@ class DoctorCreate(DoctorBase):
     department_id: int 
 
 class DoctorUpdate(DoctorBase):
+    full_name: Optional[str] = None
     specialization: Optional[str] = None
     experience_years: Optional[int] = None
     license_number: Optional[str] = None

@@ -17,6 +17,7 @@ class Patient(Base):
     symptoms_id = Column(Integer, ForeignKey("symptoms.id"), nullable=True)
     relations_id = Column(Integer, ForeignKey("relations.id"), nullable=True)
     
+    full_name = Column(String(90), default=None, nullable=False)
     gender = Column(Enum(GenderStatus), default=None)
     blood_type = Column(Enum(BloodType), default=None)
     date_of_birth = Column(DateTime, default=datetime.utcnow)
