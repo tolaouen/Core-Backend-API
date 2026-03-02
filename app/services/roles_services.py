@@ -1,0 +1,59 @@
+from app.models.roles import Role
+from app.schemas.roles import RolesBase, RoleCreate, RolesUpdate
+from sqlalchemy.orm import Session
+from typing import List, Optional
+
+class RoleService:
+    def __init__(self, db: Session):
+        self.db = db 
+
+    def get_all_role(self) -> List[Role]:
+        return self.db.query(Role).all()
+    
+    def get_role_by_id(self, role_id: int) -> Optional[Role]:
+        return self.db.query(Role).filter(Role.id == role_id).first()
+    
+    def create_role(self, role: RoleCreate) ->Optional[Role]:
+
+        new_role = Role(
+            name = role.name,
+            description = role.description,
+            status = role.status,
+            created_at = role.created_at
+        )
+        self.db.add(new_role)
+        self.db.commit()
+        self.db.refresh(new_role)
+        return new_role
+    
+    def update_role(self, role_id: int, role: RolesUpdate) -> Optional[Role]:
+        db_role = self.get_role_by_id(role_id)
+
+        if not db_role:
+            return None
+        
+        if role.name is not None:
+            db_role.name = role.name
+        
+        if role.description is not None:
+            db_role.description = role.description
+        
+        if role.status is not None:
+            db_role.status = role.status
+
+        if role.updated_at is not None:
+            db_role.updated_at = role.updated_at
+
+        self.db.commit()
+        self.db.refresh(db_role)
+        return db_role
+    
+    def delete_role(self, role_id: int) -> bool:
+        db_role = self.get_role_by_id(role_id)
+
+        if not db_role:
+            return False
+        
+        self.db.delete(db_role)
+        self.db.commit()
+        return True

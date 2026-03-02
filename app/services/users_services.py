@@ -22,6 +22,9 @@ class UserService:
 
     def get_user_by_id(self, user_id: int) -> Optional[User]:
         return self.db.query(User).filter(User.id == user_id).first()
+    
+    def get_user_by_email(self, email: str) -> Optional[User]:
+        return self.db.query(User).filter(User.email == email).first()
 
     def create_user(self, user: UserCreate) -> User:
 
@@ -47,8 +50,8 @@ class UserService:
 
         return new_user
     
-    def update_user(self, user_id: int, user: UserUpdate) -> User:
-        db_user = self.db.query(User).filter(User.id == user_id).first()
+    def update_user(self, user_id: int,email: str, user: UserUpdate) -> User:
+        db_user = self.db.query(User).filter(User.id == user_id or User.email == email).first()
 
         if not db_user:
             raise ValueError("User not found")
