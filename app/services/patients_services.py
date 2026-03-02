@@ -64,6 +64,7 @@ class PatientService:
         if patient.end_date is not None:
             patient.end_date = db_patient.end_date      
 
+
         self.db.commit()
         self.db.refresh(db_patient)
         return db_patient
@@ -73,6 +74,7 @@ class PatientService:
 
         if patient is None:
             return False
+        
         
         self.db.delete(patient)
         self.db.commit()
