@@ -8,7 +8,7 @@ class Appointment:
     
     doctor_id = Column(Integer, ForeignKey("doctor.id"), nullable=False)
     patient_id = Column(Integer, ForeignKey("patient.id"), nullable=False)
-    departement_id = Column(Integer, ForeignKey("department.id"), nullable=False)
+    department_id = Column(Integer, ForeignKey("department.id"), nullable=False)
 
     reason = Column(String(255), default=None, nullable=False)
     appointment_date = Column(Date, nullable=False)

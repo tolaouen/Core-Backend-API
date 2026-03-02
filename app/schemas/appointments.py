@@ -12,7 +12,7 @@ class AppointmentBase(BaseModel):
 class AppointmentCreate(AppointmentBase):
     doctor_id: int
     patient_id: int
-    departement_id: int
+    department_id: int
 
 class AppointmentUpdate(AppointmentBase):
     reason: Optional[str] = None
@@ -23,7 +23,6 @@ class AppointmentUpdate(AppointmentBase):
 
 class AppointmentRead(AppointmentBase):
     id: int
-    reason: str
 
     class Config:
         orm_mode = True

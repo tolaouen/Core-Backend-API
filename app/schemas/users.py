@@ -25,13 +25,9 @@ class UserUpdate(UserBase):
     is_active: Optional[bool] = None
     updated_at: Optional[datetime] = None
 
-
-
 class UserRead(UserBase):
     id: int 
     role_id: int
-    is_active: bool
-    created_at: datetime
 
     class Config:
         orm_mode = True
