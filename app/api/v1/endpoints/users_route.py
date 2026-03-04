@@ -16,18 +16,21 @@ async def create_user_endpoint(user: UserCreate, current_user = Depends(get_curr
     if current_user.role != "admin":
         raise HTTPException(403, "Admin only")
     
-    if UserService.get_user_by_email(db, email=user.email):
+    service = UserService(db)
+
+    if service.get_user_by_email(email=user.email):
         raise HTTPException(status_code=400, detail="Email already registered")
     
-    if UserService.get_user_by_username(db, username=user.username):
+    if service.get_user_by_username(username=user.username):
         raise HTTPException(status_code=400, detail="Username already registered")
     
-    return UserService.create_user(db, user)
+    return service.create_user(user)
 
 
 @user_route.get("/{user_id}", response_model=UserRead)
 async def get_user_id_endpoint(user_id: int, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
-    user = UserService.get_user_by_id(db, user_id)
+    service = UserService(db)
+    user = service.get_user_by_id(user_id)
 
     if user is None:
         raise HTTPException(
@@ -53,7 +56,8 @@ async def get_user_all_endpoint(
     if current_user.role != "admin":
         raise HTTPException(403, "Admin only")
 
-    return UserService.get_all_users(db)
+    service = UserService(db)
+    return service.get_all_users()
 
 
 @user_route.put("/{user_id}", response_model=UserRead)
@@ -67,7 +71,8 @@ async def update_user_endpoint(
     if current_user.id != user_id:
         raise HTTPException(403, "Not authorized")
 
-    updated_user = UserService.update_user(db, user_id, user)
+    service = UserService(db)
+    updated_user = service.update_user(user_id, user)
 
     if not updated_user:
         raise HTTPException(404, "User not found")
@@ -86,7 +91,8 @@ async def delete_user_endpoint(
     if current_user.id != user_id and current_user.role != "admin":
         raise HTTPException(403, "Not authorized")
 
-    deleted_user = UserService.delete_user(db, user_id)
+    service = UserService(db)
+    deleted_user = service.delete_user(user_id)
 
     if not deleted_user:
         raise HTTPException(404, "User not found")

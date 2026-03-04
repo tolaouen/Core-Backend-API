@@ -29,7 +29,6 @@ class PatientRead(PatientBase):
     id: int
     user_id: int
     symptoms_id: int = None
-    relations_id: int = None
 
     class Config:
-        orm_mode = True
+        from_attributes = True

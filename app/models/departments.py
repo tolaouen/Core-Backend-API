@@ -1,9 +1,8 @@
-from sqlalchemy import Integer, String, Column, DateTime, ForeignKey
+from sqlalchemy import Integer, String, Column, DateTime, ForeignKey, Enum as SAEnum
 from datetime import datetime 
 from sqlalchemy.orm import relationship
 from app.databases.db import Base
 from app.modules.selectSchemas import DepartmentStatus, RoomType
-from enum import Enum
 
 class Department(Base):
     __tablename__ = "department"
@@ -12,8 +11,8 @@ class Department(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
     name = Column(String(90), nullable=False)
-    status = Column(Enum(DepartmentStatus), default=None)
-    room_type = Column(Enum(RoomType), default=None)
+    status = Column(SAEnum(DepartmentStatus), nullable=True)
+    room_type = Column(SAEnum(RoomType), nullable=True)
     room_number = Column(Integer, nullable=False)
 
    # Schedule

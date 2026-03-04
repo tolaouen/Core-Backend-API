@@ -5,4 +5,4 @@ from app.schemas.patients import PatientBase, PatientCreate, PatientRead, Patien
 from app.schemas.appointments import AppointmentBase, AppointmentCreate, AppointmentRead, AppointmentUpdate
 from app.schemas.relations import RelationBase, RelationCreate, RelationRead, RelationUpdate
 from app.schemas.symptoms import SymptomBase, SymptomCreate, SymptomRead, SymptomUpdate
-from app.schemas.roles import RoleBase, RoleCreate, RoleRead, RolesUpdate
+from app.schemas.roles import RoleBase, RoleCreate, RoleRead, RoleUpdate

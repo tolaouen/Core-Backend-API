@@ -11,12 +11,14 @@ patient_route = APIRouter()
 @patient_route.post("/", response_model=PatientRead)
 async def create_patient_endpoint(patient: PatientCreate, db: Session = Depends(get_db)):
 
-    return PatientService.create_patient(patient, db)
+    service = PatientService(db)
+    return service.create_patient(patient)
 
 @patient_route.get("/{patient_id}", response_model=PatientRead)
 async def get_patient_id_endpoint(patient_id: int, db: Session = Depends(get_db)):
 
-    db_patient = PatientService.get_patient_by_id(patient_id, db)
+    service = PatientService(db)
+    db_patient = service.get_patient_by_id(patient_id)
 
     if db_patient is None:
         raise HTTPException(
@@ -28,12 +30,14 @@ async def get_patient_id_endpoint(patient_id: int, db: Session = Depends(get_db)
 
 @patient_route.get("/", response_model=List[PatientRead])
 async def get_all_patient_endpoint(db: Session = Depends(get_db)):
-    return PatientService.get_all_patients(db)
+    service = PatientService(db)
+    return service.get_all_patients()
 
 @patient_route.put("/{patient_id}", response_model=PatientRead)
 async def update_patient_endpoint(patient_id: int, patient: PatientUpdate, db: Session = Depends(get_db)):
 
-    update_patient = PatientService.update_patient(patient_id, patient, db)
+    service = PatientService(db)
+    update_patient = service.update_patient(patient_id, patient)
 
     if update_patient is None :
         raise HTTPException(
@@ -46,7 +50,8 @@ async def update_patient_endpoint(patient_id: int, patient: PatientUpdate, db: S
 @patient_route.delete("/{patient_id}", response_model=PatientRead)
 async def delete_patient_endpoint(patient_id: int, db: Session = Depends(get_db)):
 
-    db_patient = PatientService.delete_patient(db, patient_id)
+    service = PatientService(db)
+    db_patient = service.delete_patient(patient_id)
 
     if db_patient is None:
         raise HTTPException(

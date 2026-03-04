@@ -3,15 +3,16 @@ from typing import List
 from fastapi import APIRouter, HTTPException, status, Depends
 
 from app.databases.db import get_db
-from app.schemas.roles import RolesBase, RolesCreate, RolesUpdate, Roles
+from app.schemas.roles import RoleBase, RoleCreate, RoleUpdate, RoleRead
 from app.services.roles_services import RoleService
 
 role_route = APIRouter()
 
-@role_route.post("/", response_model=Roles)
-async def create_role_endpoint(role: RolesCreate, db: Session = Depends(get_db)):
+@role_route.post("/", response_model=RoleRead)
+async def create_role_endpoint(role: RoleCreate, db: Session = Depends(get_db)):
 
-    new_role =  RoleService.create_role(role, db)
+    service = RoleService(db)
+    new_role = service.create_role(role)
     if new_role is None:
         raise HTTPException(
             status_code = status.HTTP_404_NOT_FOUND,
@@ -19,10 +20,11 @@ async def create_role_endpoint(role: RolesCreate, db: Session = Depends(get_db))
         )
     return new_role
 
-@role_route.get("/{role_id}", response_model=Roles)
+@role_route.get("/{role_id}", response_model=RoleRead)
 async def get_role_id_endpoint(role_id: int, db: Session = Depends(get_db)):
 
-    db_role = RoleService.get_role_by_id(role_id, db)
+    service = RoleService(db)
+    db_role = service.get_role_by_id(role_id)
     if db_role is None:
         raise HTTPException(
             status_code = status.HTTP_404_NOT_FOUND,
@@ -31,24 +33,27 @@ async def get_role_id_endpoint(role_id: int, db: Session = Depends(get_db)):
     
     return db_role
 
-@role_route.get("/", response_model=List[Roles])
+@role_route.get("/", response_model=List[RoleRead])
 async def get_role_all_endpoint(db: Session = Depends(get_db)):
-    return RoleService.get_all_role(db)
+    service = RoleService(db)
+    return service.get_all_role()
 
-@role_route.put("/{role_id}", response_model=Roles)
-async def update_role_endpoint(role_id: int, role: RolesUpdate, db: Session = Depends(get_db)):
+@role_route.put("/{role_id}", response_model=RoleRead)
+async def update_role_endpoint(role_id: int, role: RoleUpdate, db: Session = Depends(get_db)):
 
-    db_role =  RoleService.update_role(role_id, role, db)
+    service = RoleService(db)
+    db_role =  service.update_role(role_id, role)
     if db_role is None:
         raise HTTPException(
             status_code = status.HTTP_404_NOT_FOUND,
             detail="Role is not found"
         )
 
-@role_route.delete("/{role_id}", response_model=Roles)
+@role_route.delete("/{role_id}", response_model=RoleRead)
 async def delete_role_endpoint(role_id: int, db: Session = Depends(get_db)):
 
-    db_role = RoleService.delete_role(role_id, db)
+    service = RoleService(db)
+    db_role = service.delete_role(role_id)
 
     if db_role is None:
         raise HTTPException(

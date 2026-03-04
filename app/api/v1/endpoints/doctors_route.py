@@ -13,15 +13,17 @@ async def create_doctor_endpoint(
     db: Session = Depends(get_db),
 ):
     
-    if DoctorService.get_doctor_by_id(db, doctor_id=doctor.id):
+    service = DoctorService(db)
+    if service.get_doctor_by_id(doctor_id=doctor.id):
         raise HTTPException(status_code=400, detail="Doctor already exists")
     
-    return DoctorService.create_doctor(db, doctor)
+    return service.create_doctor(doctor)
 
 
 @doctor_route.get("/{doctor_id}", response_model=DoctorRead)
 async def get_doctor_id_endpoint(doctor_id: int, db: Session = Depends(get_db)):
-    doctor = DoctorService.get_doctor_by_id(db, doctor_id)
+    service = DoctorService(db)
+    doctor = service.get_doctor_by_id(doctor_id)
 
     if doctor is None:
         raise HTTPException(
@@ -33,7 +35,8 @@ async def get_doctor_id_endpoint(doctor_id: int, db: Session = Depends(get_db)):
 @doctor_route.get("/", response_model=List[DoctorRead])
 async def get_doctor_all_endpoint(db: Session = Depends(get_db)):
     
-    return DoctorService.get_all_doctor(db)
+    service = DoctorService(db)
+    return service.get_all_doctor()
 
 @doctor_route.put("/{doctor_id}", response_model=DoctorRead)
 async def update_doctor_endpoint(
@@ -42,7 +45,8 @@ async def update_doctor_endpoint(
     db: Session = Depends(get_db)
 ):  
     
-    updated_doctor = DoctorService.update_doctor(db, doctor_id, doctor)
+    service = DoctorService(db)
+    updated_doctor = service.update_doctor(doctor_id, doctor)
 
     if not updated_doctor:
         raise HTTPException(404, "Doctor not found")
@@ -55,7 +59,8 @@ async def delete_doctor_endpoint(
     db: Session = Depends(get_db)
 ):
 
-    deleted_doctor = DoctorService.delete_doctor(db, doctor_id)     
+    service = DoctorService(db)
+    deleted_doctor = service.delete_doctor(doctor_id)     
 
     if deleted_doctor is None:
         raise HTTPException(404, "Doctor not found")
