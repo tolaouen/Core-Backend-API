@@ -4,7 +4,7 @@ from app.models.doctors import Doctor
 from app.models.patients import Patient
 from app.schemas.users import UserCreate, UserRead, UserUpdate, UserBase
 from typing import List, Optional
-from app.core.security import get_password_hash
+from app.core.security import hash_password
 
 
 
@@ -37,14 +37,17 @@ class UserService:
         if self.db.query(User).filter(User.username == user.username).first():
             raise ValueError("Username already exists")
 
+        # Use provided role_id or default to 1 (regular user)
+        role_id = user.role_id if user.role_id else 1
+
         new_user = User(
             username=user.username,
             email=user.email,
             full_name=user.full_name,
-            password_hashed=get_password_hash(user.password),
+            password_hashed=hash_password(user.password),
             date_of_birth=user.date_of_birth,
             phone=user.phone,
-            role_id=user.role_id
+            role_id=role_id
         )
 
         self.db.add(new_user)

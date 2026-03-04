@@ -5,7 +5,7 @@ from app.core.config import settings
 
 
 engine = create_engine(settings.DATABASE_URL)
-SessionLocal = sessionmaker(autoflush=False, automcomit=False, bind=engine)
+SessionLocal = sessionmaker(autoflush=False, autocommit=False, bind=engine)
 
 if engine:
     print(f"✅ connected is succesfully.")

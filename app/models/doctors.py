@@ -21,3 +21,4 @@ class Doctor(Base):
     # Relationships
     user = relationship("User", back_populates="doctor")
     department = relationship("Department", back_populates="doctors")
+    appointments = relationship("Appointment", back_populates="doctor")
