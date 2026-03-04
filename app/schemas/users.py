@@ -8,11 +8,10 @@ class UserBase(BaseModel):
     full_name: str = Field(min_length=3, max_length=120)
     date_of_birth: Optional[datetime]
     phone: Optional[str] = Field(max_length=120)
-    created_at: Optional[datetime] = None
 
 class UserCreate(UserBase):
-    password_hashed: str = Field(min_length=6)
-    role_id: int
+    password: str = Field(min_length=6)
+    role_id: Optional[int] = None
 
 class UserUpdate(UserBase):
     username: Optional[str] = None
@@ -30,7 +29,7 @@ class UserRead(UserBase):
     role_id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class UserLogin(BaseModel):
     username: str

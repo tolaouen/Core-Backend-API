@@ -22,7 +22,7 @@ class AppointmentService:
             time_end = appoint.time_end,
             doctor_id = appoint.doctor_id,
             patient_id = appoint.patient_id,
-            department_id = appoint.departement_id
+            department_id = appoint.department_id
         )
 
         self.db.add(new_appoint)

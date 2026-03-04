@@ -1,5 +1,5 @@
 from app.models.roles import Role
-from app.schemas.roles import RolesBase, RoleCreate, RolesUpdate
+from app.schemas.roles import RoleBase, RoleCreate, RoleUpdate
 from sqlalchemy.orm import Session
 from typing import List, Optional
 
@@ -26,7 +26,7 @@ class RoleService:
         self.db.refresh(new_role)
         return new_role
     
-    def update_role(self, role_id: int, role: RolesUpdate) -> Optional[Role]:
+    def update_role(self, role_id: int, role: RoleUpdate) -> Optional[Role]:
         db_role = self.get_role_by_id(role_id)
 
         if not db_role:

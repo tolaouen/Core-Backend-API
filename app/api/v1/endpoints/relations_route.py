@@ -11,25 +11,29 @@ relation_route = APIRouter()
 @relation_route.post("/", response_model=RelationRead)
 async def create_relotion_endpoint(relation: RelationCreate, db: Session = Depends(get_db)):
 
-    new_relation = RelationsService.create_relation(relation, db)
+    service = RelationsService(db)
+    new_relation = service.create_relation(relation)
 
     return new_relation
 
 @relation_route.get("/{relation_id}", response_model=RelationRead)
 async def get_relation_id_endpoint(relation_id: int, db: Session = Depends(get_db)):
 
-    db_relation = RelationsService.get_relation_by_id(relation_id, db)
+    service = RelationsService(db)
+    db_relation = service.get_relation_by_id(relation_id)
 
     return db_relation
 
 @relation_route.get("/", response_model=List[RelationRead])
 async def get_relation_all_endpoint(db: Session = Depends(get_db)):
-    return RelationsService.get_all_relation(db)
+    service = RelationsService(db)
+    return service.get_all_relation()
 
 @relation_route.put("/{ralation_id}", response_model=RelationRead)
 async def update_relation_endpoint(relation_id: int,  relation: RelationUpdate, db: Session = Depends(get_db)):
 
-    update_relation = RelationsService.update_relation(relation_id, relation, db)
+    service = RelationsService(db)
+    update_relation = service.update_relation(relation_id, relation)
 
     if update_relation is None:
         raise HTTPException(
@@ -42,7 +46,8 @@ async def update_relation_endpoint(relation_id: int,  relation: RelationUpdate, 
 @relation_route.delete("/{relation_id}", response_model=RelationRead)
 async def delete_relation_endpoint(relation_id: int, db: Session = Depends(get_db)):
 
-    db_relation = RelationsService.delete_relation(relation_id, db)
+    service = RelationsService(db)
+    db_relation = service.delete_relation(relation_id)
 
     if db_relation is None:
         raise HTTPException(
