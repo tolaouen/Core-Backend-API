@@ -48,6 +48,7 @@ async def update_role_endpoint(role_id: int, role: RoleUpdate, db: Session = Dep
             status_code = status.HTTP_404_NOT_FOUND,
             detail="Role is not found"
         )
+    return db_role
 
 @role_route.delete("/{role_id}", response_model=RoleRead)
 async def delete_role_endpoint(role_id: int, db: Session = Depends(get_db)):

@@ -50,13 +50,13 @@ class SymptomsService:
         self.db.refresh(db_symptom)
         return db_symptom
     
-    def delete_symptom(self, symptom_id: int) -> bool:
+    def delete_symptom(self, symptom_id: int) -> Optional[Symptom]:
         db_symptom = self.get_symptom_by_id(symptom_id)
 
         if not db_symptom:
-            return False
+            return None
         
         self.db.delete(db_symptom)
         self.db.commit()
-        return True
+        return db_symptom
     

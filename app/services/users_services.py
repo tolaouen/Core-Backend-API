@@ -92,12 +92,12 @@ class UserService:
         return db_user
 
 
-    def delete_user(self, user_id: int) -> bool:
+    def delete_user(self, user_id: int) -> Optional[User]:
         user = self.get_user_by_id(user_id)
 
         if not user:
-            return False
+            return None
 
         self.db.delete(user)
         self.db.commit()
-        return True
+        return user

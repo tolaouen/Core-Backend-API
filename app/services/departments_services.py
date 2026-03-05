@@ -52,13 +52,13 @@ class DepartmentService:
 
         return db_department
     
-    def delete_department(self, department_id: int) -> bool:
+    def delete_department(self, department_id: int) -> Optional[Department]:
         db_department = self.get_department_by_id(department_id)
 
         if not db_department:
-            return False
+            return None
         
         self.db.delete(db_department)
         self.db.commit()
-        return True
+        return db_department
     
