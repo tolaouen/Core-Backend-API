@@ -28,12 +28,7 @@ class UserRead(UserBase):
     id: int 
     role_id: int
 
-    class Config:
-        from_attributes = True
-
-class UserLogin(BaseModel):
-    username: str
-    password: str
+    model_config = {"from_attributes": True}
 
 class Token(BaseModel):
     access_token: str

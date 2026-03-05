@@ -48,12 +48,12 @@ class RoleService:
         self.db.refresh(db_role)
         return db_role
     
-    def delete_role(self, role_id: int) -> bool:
+    def delete_role(self, role_id: int) -> Optional[Role]:
         db_role = self.get_role_by_id(role_id)
 
         if not db_role:
-            return False
+            return None
         
         self.db.delete(db_role)
         self.db.commit()
-        return True
+        return db_role

@@ -55,12 +55,12 @@ class AppointmentService:
 
         return db_appoint
     
-    def delete_appointment(self, appoint_id: int) -> bool:
+    def delete_appointment(self, appoint_id: int) -> Optional[Appointment]:
         db_appoint = self.get_appointment_by_id(appoint_id)
 
         if not db_appoint:
-            return False
+            return None
         
         self.db.delete(db_appoint)
         self.db.commit()
-        return True
+        return db_appoint

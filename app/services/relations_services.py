@@ -57,12 +57,12 @@ class RelationsService:
         self.db.refresh(db_relation)
         return db_relation
     
-    def delete_relation(self, relation_id: int) -> bool:
+    def delete_relation(self, relation_id: int) -> Optional[Relation]:
         relation = self.get_relation_by_id(relation_id)
 
         if relation is None:
-            return False
+            return None
         
         self.db.delete(relation)
         self.db.commit()
-        return True
+        return relation

@@ -69,13 +69,13 @@ class PatientService:
         self.db.refresh(db_patient)
         return db_patient
     
-    def delete_patient(self, patient_id: int) -> bool:
+    def delete_patient(self, patient_id: int) -> Optional[Patient]:
         patient = self.get_patient_by_id(patient_id)
 
         if patient is None:
-            return False
+            return None
         
         
         self.db.delete(patient)
         self.db.commit()
-        return True
+        return patient
