@@ -65,19 +65,14 @@ async def login(
     access_token = create_access_token(data={"sub": str(user.id)})
     return {"access_token": access_token, "token_type": "bearer"}
 
+@router.get("/token", response_model=Token)
+async def session_token(token: str = Depends(get_current_active_user) ):
+    return {"access_token": token, "token_type": "bearer"}
+
+
 # Me
 
 @router.get("/me", response_model=UserRead)
 async def get_me(current_user: User = Depends(get_current_user)):
     return current_user
-
-
-
-
-                 
-
-
-
-
-
 

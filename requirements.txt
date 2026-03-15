@@ -7,3 +7,7 @@ pydantic-settings
 psycopg2-binary
 python-dotenv
 pydantic
+alembic
+python-multipart
+jinja2
+itsdangerous

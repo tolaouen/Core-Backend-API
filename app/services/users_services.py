@@ -56,35 +56,41 @@ class UserService:
 
         return new_user
     
-    def update_user(self, user_id: int,email: str, user: UserUpdate) -> User:
-        db_user = self.db.query(User).filter(User.id == user_id or User.email == email).first()
+    def update_user(self, user_id: int, user: UserUpdate) -> Optional[User]:
+        db_user = self.get_user_by_id(user_id)
 
         if not db_user:
-            raise ValueError("User not found")
+            return None
 
+        # Update only fields that were provided
         if user.username is not None:
-            user.username = db_user.username
-        
-        if user.email is not None:
-            user.email = db_user.email
-        
-        if user.full_name is not None:
-            user.full_name = db_user.full_name
+            db_user.username = user.username
 
-        if user.date_of_data is not None:
-            user.date_of_birth = db_user.date_of_birth
+        if user.email is not None:
+            db_user.email = user.email
+
+        if user.full_name is not None:
+            db_user.full_name = user.full_name
+
+        if user.date_of_birth is not None:
+            db_user.date_of_birth = user.date_of_birth
 
         if user.phone is not None:
-            user.phone = db_user.phone
+            db_user.phone = user.phone
 
+        # If a new password is provided (in the password_hashed field), hash it
+        # so that login using verify_password continues to work correctly.
         if user.password_hashed is not None:
-            user.password_hashed = db_user.password_hashed
+            db_user.password_hashed = hash_password(user.password_hashed)
 
         if user.role_id is not None:
-            user.role_id = db_user.role_id
-        
+            db_user.role_id = user.role_id
+
         if user.is_active is not None:
-            user.is_active = db_user.is_active
+            db_user.is_active = user.is_active
+
+        if user.updated_at is not None:
+            db_user.updated_at = user.updated_at
 
         self.db.commit()
         self.db.refresh(db_user)
