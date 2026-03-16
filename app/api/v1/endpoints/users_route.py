@@ -1,34 +1,40 @@
 from fastapi import APIRouter, HTTPException, status, Depends
-from app.schemas.users import UserUpdate, UserBase, UserCreate, UserRead
-
-from app.services.users_services import UserService
 from typing import List
-from app.databases.db import get_db
 from sqlalchemy.orm import Session
+
+from app.schemas.users import UserUpdate, UserBase, UserCreate, UserRead
+from app.services.users_services import UserService
+from app.databases.db import get_db
 from app.auth.deps import get_current_user
+from app.auth.permissions import require_roles
+
 
 user_route = APIRouter()
 
+
 @user_route.post("/", response_model=UserRead)
-async def create_user_endpoint(user: UserCreate, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
-    
-    # Example: only admin can create users
-    if current_user.role != "admin":
-        raise HTTPException(403, "Admin only")
-    
+async def create_user_endpoint(
+    user: UserCreate,
+    current_user=Depends(require_roles("admin")),
+    db: Session = Depends(get_db),
+):
     service = UserService(db)
 
     if service.get_user_by_email(email=user.email):
         raise HTTPException(status_code=400, detail="Email already registered")
-    
+
     if service.get_user_by_username(username=user.username):
         raise HTTPException(status_code=400, detail="Username already registered")
-    
+
     return service.create_user(user)
 
 
 @user_route.get("/{user_id}", response_model=UserRead)
-async def get_user_id_endpoint(user_id: int, current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+async def get_user_id_endpoint(
+    user_id: int,
+    current_user=Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
     service = UserService(db)
     user = service.get_user_by_id(user_id)
 
@@ -38,24 +44,23 @@ async def get_user_id_endpoint(user_id: int, current_user = Depends(get_current_
             detail = "User not found"
         )
     
-    # Current user access only account
+    # Only the owner or an admin (by role) can access the account
     if current_user.id != user_id:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Not authorized"
-        )
+        role = getattr(current_user, "role", None)
+        role_name = getattr(role, "name", None)
+        if role_name != "admin":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Not authorized",
+            )
 
     return user
 
 @user_route.get("/", response_model=List[UserRead])
 async def get_user_all_endpoint(
-    current_user = Depends(get_current_user),
-    db: Session = Depends(get_db)
+    current_user=Depends(require_roles("admin")),
+    db: Session = Depends(get_db),
 ):
-
-    if current_user.role != "admin":
-        raise HTTPException(403, "Admin only")
-
     service = UserService(db)
     return service.get_all_users()
 
@@ -64,12 +69,16 @@ async def get_user_all_endpoint(
 async def update_user_endpoint(
     user_id: int,
     user: UserUpdate,
-    current_user = Depends(get_current_user),
-    db: Session = Depends(get_db)
+    current_user=Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
 
+    # Only the owner or an admin can update
     if current_user.id != user_id:
-        raise HTTPException(403, "Not authorized")
+        role = getattr(current_user, "role", None)
+        role_name = getattr(role, "name", None)
+        if role_name != "admin":
+            raise HTTPException(403, "Not authorized")
 
     service = UserService(db)
     updated_user = service.update_user(user_id, user)
@@ -84,11 +93,14 @@ async def update_user_endpoint(
 @user_route.delete("/{user_id}", response_model=UserRead)
 async def delete_user_endpoint(
     user_id: int,
-    current_user = Depends(get_current_user),
-    db: Session = Depends(get_db)
+    current_user=Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
 
-    if current_user.id != user_id and current_user.role != "admin":
+    role = getattr(current_user, "role", None)
+    role_name = getattr(role, "name", None)
+
+    if current_user.id != user_id and role_name != "admin":
         raise HTTPException(403, "Not authorized")
 
     service = UserService(db)

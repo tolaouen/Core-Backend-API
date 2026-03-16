@@ -1,14 +1,13 @@
-# Download & install python 3
 FROM python:3.14-slim
 
-# Create a virtual environment
+# Create virtual environment
 RUN python -m venv /opt/.venv
-ENV PATH=/opt/.venv/bin:$PATH
+ENV PATH="/opt/.venv/bin:$PATH"
 
 # Upgrade pip
 RUN pip install --upgrade pip
 
-# Set Python environment variables
+# Python settings
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
@@ -20,23 +19,20 @@ RUN apt-get update && apt-get install -y \
     gcc \
     && rm -rf /var/lib/apt/lists/*
 
-# App directory
-RUN mkdir -p /code
+# Set working directory
 WORKDIR /code
 
-# Copy requirements BEFORE copying code (better caching)
-COPY requirements.txt /tmp/requirements.txt
+# Copy project
+COPY . /code
 
-# Install Python deps
-RUN pip install -r /tmp/requirements.txt
+# Install Python dependencies
+RUN pip install -r requirements.txt
 
-# Copy the actual project
-COPY ./app /code
+# # Start FastAPI for docker
+# CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
+# Railway setup
+# CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port $PORT"]
 
-# Cleanup
-RUN apt-get remove --purge -y \
-    && apt-get autoremove -y \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
 
