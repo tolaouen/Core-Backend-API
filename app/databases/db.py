@@ -8,7 +8,7 @@ engine = create_engine(settings.DATABASE_URL)
 SessionLocal = sessionmaker(autoflush=False, autocommit=False, bind=engine)
 
 if engine:
-    print(f"✅ connected is succesfully.")
+    print(f"✅ connected is successfully.")
 else:
     print(f"❌ connected is false.")
 

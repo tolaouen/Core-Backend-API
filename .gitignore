@@ -39,7 +39,7 @@ __pypackages__/
 
 # Environment variables
 .env
-.env.*
+.env
 
 # IDEs and editors
 .project
