@@ -2,7 +2,6 @@ from fastapi import APIRouter, HTTPException, status, Depends, Form
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from app.databases.db import get_db
-from typing import Annotated
 from app.models.users import User
 from app.schemas.users import UserBase, UserCreate, UserRead, UserUpdate, Token, TokenData
 from app.services.users_services import UserService
@@ -64,11 +63,6 @@ async def login(
 
     access_token = create_access_token(data={"sub": str(user.id)})
     return {"access_token": access_token, "token_type": "bearer"}
-
-@router.get("/token", response_model=Token)
-async def session_token(token: str = Depends(get_current_active_user) ):
-    return {"access_token": token, "token_type": "bearer"}
-
 
 # Me
 
