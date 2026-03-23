@@ -22,17 +22,17 @@ RUN apt-get update && apt-get install -y \
 # Set working directory
 WORKDIR /code
 
-# Copy project
-COPY . /code
+# Copy only requirements first (better caching 🚀)
+COPY requirements.txt .
 
-# Install Python dependencies
-RUN pip install -r requirements.txt
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
 
-# # Start FastAPI for docker
-# CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Copy rest of project
+COPY . .
 
-# Railway setup
-# CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port $PORT"]
+# Expose port (optional but good practice)
+EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
-
+# Production command (Railway compatible)
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
