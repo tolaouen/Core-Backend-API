@@ -1,38 +1,35 @@
-FROM python:3.14-slim
 
-# Create virtual environment
-RUN python -m venv /opt/.venv
-ENV PATH="/opt/.venv/bin:$PATH"
-
-# Upgrade pip
-RUN pip install --upgrade pip
+FROM python:3.11-slim
 
 # Python settings
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Install OS dependencies
-RUN apt-get update && apt-get install -y \
+# Set working directory
+WORKDIR /code
+
+# Install system dependencies FIRST (more stable)
+RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     libjpeg-dev \
     libcairo2 \
     gcc \
+    build-essential \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Set working directory
-WORKDIR /code
-
-# Copy only requirements first (better caching 🚀)
+# Copy requirements first (cache optimization)
 COPY requirements.txt .
 
-# Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+# Install Python dependencies
+RUN python -m pip install --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
 
-# Copy rest of project
+# Copy project
 COPY . .
 
-# Expose port (optional but good practice)
+# Expose port
 EXPOSE 8000
 
-# Production command (Railway compatible)
+# Run app
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
