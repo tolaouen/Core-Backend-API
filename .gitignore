@@ -38,8 +38,8 @@ docs/_build/
 __pypackages__/
 
 # Environment variables
-.env
-.env
+# .env
+# .env.*
 
 # IDEs and editors
 .project
