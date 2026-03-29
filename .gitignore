@@ -41,6 +41,9 @@ __pypackages__/
 # .env
 # .env.*
 
+# Docker Postgres data (bind mount — do not commit)
+/data/postgres/
+
 # IDEs and editors
 .project
 .pyproject

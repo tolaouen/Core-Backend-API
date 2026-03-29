@@ -5,6 +5,7 @@ from app.models.patients import Patient
 from app.schemas.users import UserCreate, UserRead, UserUpdate, UserBase
 from typing import List, Optional
 from app.core.security import hash_password
+from app.databases.db import ensure_default_roles
 
 
 
@@ -36,6 +37,8 @@ class UserService:
 
         if self.db.query(User).filter(User.username == user.username).first():
             raise ValueError("Username already exists")
+
+        ensure_default_roles(self.db)
 
         # Use provided role_id or default to 1 (regular user)
         role_id = user.role_id if user.role_id else 1
