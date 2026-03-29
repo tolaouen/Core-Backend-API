@@ -7,7 +7,7 @@ from sqlalchemy.exc import OperationalError
 
 from app.core.config import settings
 from app.api.v1.api import api_route
-from app.databases.db import Base, engine
+from app.databases.db import Base, engine, ensure_default_roles
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -32,6 +32,8 @@ def startup():
             time.sleep(2)
 
     Base.metadata.create_all(bind=engine)
+    ensure_default_roles()
+
 
 # CORS
 app.add_middleware(
