@@ -13,7 +13,11 @@ from app.models.users import User
 role_route = APIRouter()
 
 
-@role_route.post("/", response_model=RoleRead, dependencies=[Depends(require_roles("admin"))])
+@role_route.post(
+    "/",
+    response_model=RoleRead,
+    dependencies=[Depends(require_roles("admin"))],
+)
 async def create_role_endpoint(role: RoleCreate, db: Session = Depends(get_db)):
     service = RoleService(db)
     new_role = service.create_role(role)

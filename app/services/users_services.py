@@ -30,7 +30,7 @@ class UserService:
     def get_user_by_username(self, username: str) -> Optional[User]:
         return self.db.query(User).filter(User.username == username).first()
 
-    def create_user(self, user: UserCreate) -> User:
+    def create_user(self, user: UserCreate, allow_custom_role: bool = False) -> User:
 
         if self.db.query(User).filter(User.email == user.email).first():
             raise ValueError("Email already exists")
@@ -40,8 +40,14 @@ class UserService:
 
         ensure_default_roles(self.db)
 
-        # Use provided role_id or default to 1 (regular user)
-        role_id = user.role_id if user.role_id else 1
+        # Only admins are allowed to assign custom roles; everyone else gets the default user role.
+        # Bootstrap exception: if this is the very first user, honor the provided role_id so an initial
+        # admin can be created without direct DB edits.
+        is_first_user = self.db.query(User.id).first() is None
+        if allow_custom_role or is_first_user:
+            role_id = user.role_id or 1
+        else:
+            role_id = 1
 
         new_user = User(
             username=user.username,

@@ -26,7 +26,8 @@ async def create_user_endpoint(
     if service.get_user_by_username(username=user.username):
         raise HTTPException(status_code=400, detail="Username already registered")
 
-    return service.create_user(user)
+    # Admins may assign roles explicitly
+    return service.create_user(user, allow_custom_role=True)
 
 
 @user_route.get("/{user_id}", response_model=UserRead)
@@ -72,13 +73,16 @@ async def update_user_endpoint(
     current_user=Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    role = getattr(current_user, "role", None)
+    role_name = getattr(role, "name", None)
 
     # Only the owner or an admin can update
-    if current_user.id != user_id:
-        role = getattr(current_user, "role", None)
-        role_name = getattr(role, "name", None)
-        if role_name != "admin":
-            raise HTTPException(403, "Not authorized")
+    if current_user.id != user_id and role_name != "admin":
+        raise HTTPException(403, "Not authorized")
+
+    # Prevent privilege escalation: non-admins cannot change their own role
+    if user.role_id is not None and role_name != "admin":
+        raise HTTPException(403, "Only admins can change roles")
 
     service = UserService(db)
     updated_user = service.update_user(user_id, user)
@@ -110,6 +114,4 @@ async def delete_user_endpoint(
         raise HTTPException(404, "User not found")
 
     return deleted_user
-
-
 
