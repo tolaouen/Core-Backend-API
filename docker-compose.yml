@@ -1,11 +1,11 @@
 services:
   db:
     image: postgres:15
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      # Compose treats $ as interpolation; $$ becomes a literal $ in the value
-      POSTGRES_PASSWORD: $$09876543$$
-      POSTGRES_DB: data_hub
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       # Bind mount: data lives in ./data/postgres on your machine (survives compose down;
       # use `docker compose down -v` only if you intend to delete the folder yourself).
@@ -41,8 +41,8 @@ services:
       --reload"
 
     environment:
-      DATABASE_URL: postgresql://postgres:$$09876543$$@db:5432/data_hub
-      SECRET_KEY: test-secret
+      DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
 
     ports:
       - "8000:8000"
