@@ -12,13 +12,18 @@ from app.models.users import User
 
 role_route = APIRouter()
 
-
+# Create 
 @role_route.post(
     "/",
     response_model=RoleRead,
-    dependencies=[Depends(require_roles("admin"))],
+    dependencies=[Depends(require_roles("admin"))]
 )
-async def create_role_endpoint(role: RoleCreate, db: Session = Depends(get_db)):
+async def create_role_endpoint(
+    role: RoleCreate, 
+    db: Session = Depends(get_db)
+    
+    ):
+
     service = RoleService(db)
     new_role = service.create_role(role)
     if new_role is None:
@@ -28,11 +33,11 @@ async def create_role_endpoint(role: RoleCreate, db: Session = Depends(get_db)):
         )
     return new_role
 
-
+# Get
 @role_route.get(
     "/{role_id}",
     response_model=RoleRead,
-    dependencies=[Depends(require_roles("admin"))],
+    dependencies=[Depends(require_roles("admin"))]
 )
 async def get_role_id_endpoint(role_id: int, db: Session = Depends(get_db)):
     service = RoleService(db)
@@ -45,7 +50,7 @@ async def get_role_id_endpoint(role_id: int, db: Session = Depends(get_db)):
 
     return db_role
 
-
+# Get by id
 @role_route.get(
     "/",
     response_model=List[RoleRead],
@@ -55,7 +60,7 @@ async def get_role_all_endpoint(db: Session = Depends(get_db)):
     service = RoleService(db)
     return service.get_all_role()
 
-
+# Update
 @role_route.put(
     "/{role_id}",
     response_model=RoleRead,
@@ -71,7 +76,7 @@ async def update_role_endpoint(role_id: int, role: RoleUpdate, db: Session = Dep
         )
     return db_role
 
-
+# Delete
 @role_route.delete(
     "/{role_id}",
     response_model=RoleRead,

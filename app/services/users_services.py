@@ -116,3 +116,4 @@ class UserService:
         self.db.delete(user)
         self.db.commit()
         return user
+

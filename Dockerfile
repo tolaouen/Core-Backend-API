@@ -9,13 +9,16 @@ ENV PYTHONUNBUFFERED=1
 WORKDIR /code
 
 # Install system dependencies FIRST (more stable)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    libpq-dev \
-    libjpeg-dev \
-    libcairo2 \
-    gcc \
-    build-essential \
-    && apt-get clean \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        gcc \
+        g++ \
+        build-essential \
+        libpq-dev \
+        libjpeg-dev \
+        zlib1g-dev \
+        libpng-dev \
+        libcairo2-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first (cache optimization)
