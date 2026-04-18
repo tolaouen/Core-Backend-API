@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings
-from pydantic import Field
+from pydantic import Field, field_validator
 from typing import List
 
 
@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
 
-    BACKEND_CORS_ORIGINS: List[str] = ["http://localhost:3000"]
+    BACKEND_CORS_ORIGINS: List[str] = Field(default=[], env="BACKEND_CORS_ORIGINS")
 
     SECRET_KEY: str = Field(..., env="SECRET_KEY")
     ALGORITHM: str = Field(default="HS256", env="ALGORITHM")
@@ -19,9 +19,17 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = Field(..., env="DATABASE_URL")
 
-    # Additional environment variables
     DEBUG: bool = Field(default=False, env="DEBUG")
     ENVIRONMENT: str = Field(default="development", env="ENVIRONMENT")
+
+    @field_validator("BACKEND_CORS_ORIGINS", mode="before")
+    @classmethod                                     
+    def cors_origins(cls, v) -> List[str]:              
+        if not v:
+            return []
+        if isinstance(v, list):
+            return v
+        return [i.strip() for i in v.split(",")]
 
     model_config = {
         "env_file": ".env",
