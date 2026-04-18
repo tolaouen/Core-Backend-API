@@ -1,6 +1,7 @@
 from pydantic_settings import BaseSettings
-from pydantic import Field, field_validator
-from typing import List
+from pydantic import Field, field_validator, model_validator
+from typing import List, Optional
+from urllib.parse import quote_plus
 
 
 class Settings(BaseSettings):
@@ -17,7 +18,12 @@ class Settings(BaseSettings):
         env="ACCESS_TOKEN_EXPIRE_MINUTES"
     )
 
-    DATABASE_URL: str = Field(..., env="DATABASE_URL")
+    POSTGRES_USER: str = Field(..., env="POSTGRES_USER")
+    POSTGRES_PASSWORD: str = Field(..., env="POSTGRES_PASSWORD")
+    POSTGRES_DB: str = Field(..., env="POSTGRES_DB")
+    HOST: str = Field(default="localhost", env="HOST")
+    PORT: int = Field(default=5432, env="PORT")
+    DATABASE_URL: Optional[str] = Field(None, env="DATABASE_URL")
 
     DEBUG: bool = Field(default=False, env="DEBUG")
     ENVIRONMENT: str = Field(default="development", env="ENVIRONMENT")
@@ -30,6 +36,19 @@ class Settings(BaseSettings):
         if isinstance(v, list):
             return v
         return [i.strip() for i in v.split(",")]
+
+    @model_validator(mode="after")
+    @classmethod
+    def assemble_database_url(cls, values):
+        if values.DATABASE_URL:
+            return values
+
+        password = quote_plus(values.POSTGRES_PASSWORD)
+        values.DATABASE_URL = (
+            f"postgresql://{values.POSTGRES_USER}:{password}"
+            f"@{values.HOST}:{values.PORT}/{values.POSTGRES_DB}"
+        )
+        return values
 
     model_config = {
         "env_file": ".env",

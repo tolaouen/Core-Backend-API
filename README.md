@@ -44,8 +44,9 @@ Each entity has a corresponding SQLAlchemy model and Pydantic schemas with `Base
 
 1. Create and activate a virtual environment: `python -m venv .venv && source .venv/bin/activate`
 2. Install dependencies: `pip install -r requirements.txt`
-3. Start server: `uvicorn app.main:app --reload`
-4. Use `/docs` for interactive OpenAPI UI.
+3. Start a PostgreSQL server locally on `localhost:5432`, or run `docker compose up` to launch the project services.
+4. Start server: `uvicorn app.main:app --reload`
+5. Use `/docs` for interactive OpenAPI UI.
 
 ## Testing
 
