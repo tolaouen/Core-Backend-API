@@ -38,8 +38,11 @@ docs/_build/
 __pypackages__/
 
 # Environment variables
-.env
-.env.*
+# .env
+# .env.*
+
+# Docker Postgres data (bind mount — do not commit)
+/data/postgres/
 
 # IDEs and editors
 .project

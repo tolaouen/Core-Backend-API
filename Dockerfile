@@ -1,42 +1,39 @@
-# Download & install python 3
-FROM python:3.14-slim
+FROM python:3.11-slim
 
-# Create a virtual environment
-RUN python -m venv /opt/.venv
-ENV PATH=/opt/.venv/bin:$PATH
-
-# Upgrade pip
-RUN pip install --upgrade pip
-
-# Set Python environment variables
+# Python settings
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Install OS dependencies
-RUN apt-get update && apt-get install -y \
-    libpq-dev \
-    libjpeg-dev \
-    libcairo2 \
-    gcc \
-    && rm -rf /var/lib/apt/lists/*
-
-# App directory
-RUN mkdir -p /code
+# Set working directory
 WORKDIR /code
 
-# Copy requirements BEFORE copying code (better caching)
-COPY requirements.txt /tmp/requirements.txt
-
-# Install Python deps
-RUN pip install -r /tmp/requirements.txt
-
-# Copy the actual project
-COPY ./app /code
-
-
-# Cleanup
-RUN apt-get remove --purge -y \
-    && apt-get autoremove -y \
-    && apt-get clean \
+# Install system dependencies
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        gcc \
+        g++ \
+        build-essential \
+        libpq-dev \
+        libjpeg-dev \
+        zlib1g-dev \
+        libpng-dev \
+        libcairo2-dev \
     && rm -rf /var/lib/apt/lists/*
 
+# Create non-root user
+RUN addgroup --system app && adduser --system --ingroup app app
+
+# Copy and install dependencies
+COPY requirements.txt .
+RUN pip install --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
+
+# Copy project and set ownership
+COPY . .
+RUN chown -R app:app /code
+
+USER app
+
+EXPOSE 8000
+
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

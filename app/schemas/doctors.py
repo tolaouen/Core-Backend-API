@@ -25,7 +25,6 @@ class DoctorRead(DoctorBase):
     user_id: int 
     department_id: int 
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
     

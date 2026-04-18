@@ -7,7 +7,7 @@ from datetime import datetime
 class RoleBase(BaseModel):
     name: str = Field(min_length=3, max_length=90)
     description: str = Field(min_length=3, max_length=255)
-    status: str = Field(min_length=3, max_lenght=90)
+    status: bool = True
     created_at: Optional[datetime] = None
 
 class RoleCreate(RoleBase):
@@ -16,14 +16,13 @@ class RoleCreate(RoleBase):
 class RoleUpdate(RoleBase):
     name: Optional[str] = None
     description: Optional[str] = None
-    status: Optional[str] = None
+    status: Optional[bool] = None
     updated_at: Optional[datetime] = None
 
 class RoleRead(RoleBase):
     id: int
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 

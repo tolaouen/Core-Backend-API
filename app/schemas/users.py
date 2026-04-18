@@ -13,7 +13,7 @@ class UserCreate(UserBase):
     password: str = Field(min_length=6)
     role_id: Optional[int] = None
 
-class UserUpdate(UserBase):
+class UserUpdate(UserBase): 
     username: Optional[str] = None
     email: Optional[EmailStr] = None
     full_name: Optional[str] = None
@@ -28,12 +28,7 @@ class UserRead(UserBase):
     id: int 
     role_id: int
 
-    class Config:
-        from_attributes = True
-
-class UserLogin(BaseModel):
-    username: str
-    password: str
+    model_config = {"from_attributes": True}
 
 class Token(BaseModel):
     access_token: str

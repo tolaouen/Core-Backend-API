@@ -4,10 +4,10 @@ from jose import jwt, JWTError
 import bcrypt
 from app.core.config import settings
 
-def create_access_token(data: dict, expires_dalta: Optional[timedelta] = None) -> str:
+def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
     to_encode = data.copy()
-    if expires_dalta:
-        expire = datetime.now(timezone.utc) + expires_dalta
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
 
     else:
         expire = datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)

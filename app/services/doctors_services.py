@@ -71,12 +71,12 @@ class DoctorService:
         return db_doctor
     
 
-    def delete_doctor(self, doctor_id: int) -> bool:
+    def delete_doctor(self, doctor_id: int) -> Optional[Doctor]:
         doctor = self.get_doctor_by_id(doctor_id)
 
         if doctor is None:
-            return False
+            return None
         
         self.db.delete(doctor)
         self.db.commit()
-        return True
+        return doctor

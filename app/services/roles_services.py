@@ -1,7 +1,10 @@
+from typing import List, Optional
+
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
 from app.models.roles import Role
 from app.schemas.roles import RoleBase, RoleCreate, RoleUpdate
-from sqlalchemy.orm import Session
-from typing import List, Optional
 
 class RoleService:
     def __init__(self, db: Session):
@@ -48,12 +51,17 @@ class RoleService:
         self.db.refresh(db_role)
         return db_role
     
-    def delete_role(self, role_id: int) -> bool:
+    def delete_role(self, role_id: int) -> Optional[Role]:
         db_role = self.get_role_by_id(role_id)
 
         if not db_role:
-            return False
-        
-        self.db.delete(db_role)
-        self.db.commit()
-        return True
+            return None
+
+        try:
+            self.db.delete(db_role)
+            self.db.commit()
+            return db_role
+        except IntegrityError:
+            # Role is likely referenced by existing users or other entities.
+            self.db.rollback()
+            return None
