@@ -30,12 +30,12 @@ async def register(user_data: UserCreate, db: Session = Depends(get_db)):
 @router.post("/login", response_model=Token)
 async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     service = UserService(db)
-    user = service.get_user_by_username(form_data.username)
+    user = service.get_user_by_email(form_data.username)
 
     if not user:
         raise HTTPException(
             status_code=400, 
-            detail="Incorrect username or password", 
+            detail="Incorrect email or password", 
             headers={"WWW-Authenticate": "Bearer"}
             )
 
@@ -45,7 +45,7 @@ async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = 
     if not verify_password(form_data.password, user.password_hashed):   
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect username or password",
+            detail="Incorrect email or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
     
