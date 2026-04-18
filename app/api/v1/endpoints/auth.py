@@ -43,14 +43,14 @@ async def login(
     """
 
     service = UserService(db)
-    user = service.get_user_by_username(form_data.username)
+    user = service.get_user_by_email(form_data.username)
 
     if not user:
         raise HTTPException(
-            status_code=400,
-            detail="Incorrect username or password",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
+            status_code=400, 
+            detail="Incorrect email or password", 
+            headers={"WWW-Authenticate": "Bearer"}
+            )
 
     if not user.is_active:
         raise HTTPException(status_code=400, detail="Inactive user")
@@ -58,7 +58,7 @@ async def login(
     if not verify_password(form_data.password, user.password_hashed):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect username or password",
+            detail="Incorrect email or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
