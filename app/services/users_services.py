@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 from app.models.users import User
 from app.models.doctors import Doctor
 from app.models.patients import Patient
-from app.schemas.users import UserCreate, UserRead, UserUpdate, UserBase
+from app.schemas.users import UserCreate, UserUpdate
 from typing import List, Optional
 from app.core.security import hash_password
 from app.databases.db import ensure_default_roles
@@ -29,7 +29,7 @@ class UserService:
     
     def get_user_by_username(self, username: str) -> Optional[User]:
         return self.db.query(User).filter(User.username == username).first()
-
+    
     def create_user(self, user: UserCreate, allow_custom_role: bool = False) -> User:
 
         if self.db.query(User).filter(User.email == user.email).first():
@@ -37,6 +37,9 @@ class UserService:
 
         if self.db.query(User).filter(User.username == user.username).first():
             raise ValueError("Username already exists")
+        
+        if user.password != user.verify_password:
+            raise ValueError("Password does not match")
 
         ensure_default_roles(self.db)
 
@@ -87,8 +90,13 @@ class UserService:
         if user.phone is not None:
             db_user.phone = user.phone
 
-        # If a new password is provided (in the password_hashed field), hash it
-        # so that login using verify_password continues to work correctly.
+        if user.password is not None or user.verify_password is not None:
+            if user.password is None or user.verify_password is None:
+                raise ValueError("Both password and verify_password are required to update credentials")
+            if user.password != user.verify_password:
+                raise ValueError("Password does not match")
+            db_user.password_hashed = hash_password(user.password)
+
         if user.password_hashed is not None:
             db_user.password_hashed = hash_password(user.password_hashed)
 

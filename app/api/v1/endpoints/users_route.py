@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status, Depends
 from typing import List
 from sqlalchemy.orm import Session
 
-from app.schemas.users import UserUpdate, UserBase, UserCreate, UserRead
+from app.schemas.users import UserUpdate, UserCreate, UserRead
 from app.services.users_services import UserService
 from app.databases.db import get_db
 from app.auth.deps import get_current_user
@@ -26,9 +26,11 @@ async def create_user_endpoint(
     if service.get_user_by_username(username=user.username):
         raise HTTPException(status_code=400, detail="Username already registered")
 
+    if user.password != user.verify_password:
+        raise HTTPException(status_code=400, detail="Password does not match")
+
     # Admins may assign roles explicitly
     return service.create_user(user, allow_custom_role=True)
-
 
 @user_route.get("/{user_id}", response_model=UserRead)
 async def get_user_id_endpoint(
@@ -83,6 +85,12 @@ async def update_user_endpoint(
     # Prevent privilege escalation: non-admins cannot change their own role
     if user.role_id is not None and role_name != "admin":
         raise HTTPException(403, "Only admins can change roles")
+
+    if user.password is not None or user.verify_password is not None:
+        if user.password is None or user.verify_password is None:
+            raise HTTPException(status_code=400, detail="Both password and verify_password are required to update credentials")
+        if user.password != user.verify_password:
+            raise HTTPException(status_code=400, detail="Password does not match")
 
     service = UserService(db)
     updated_user = service.update_user(user_id, user)

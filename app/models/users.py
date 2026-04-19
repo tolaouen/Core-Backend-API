@@ -13,7 +13,7 @@ class User(Base):
     username = Column(String(90), nullable=False)
     email = Column(String(120), unique=True, nullable=False)
     full_name = Column(String(120), nullable=False)
-
+# Password generate secret code
     password_hashed = Column(String(255), nullable=False)
 
     date_of_birth = Column(DateTime, nullable=True)
