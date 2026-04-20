@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.databases.db import get_db
 from app.schemas.patients import PatientBase, PatientCreate, PatientRead, PatientUpdate
-from app.services.patients_services import PatientService
+from app.services.patient.patients_services import PatientService
 
 patient_route = APIRouter()
 
@@ -12,7 +12,11 @@ patient_route = APIRouter()
 async def create_patient_endpoint(patient: PatientCreate, db: Session = Depends(get_db)):
 
     service = PatientService(db)
-    return service.create_patient(patient)
+    
+    try:
+        return service.create_patient(patient)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 @patient_route.get("/{patient_id}", response_model=PatientRead)
 async def get_patient_id_endpoint(patient_id: int, db: Session = Depends(get_db)):

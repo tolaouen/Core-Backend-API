@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.databases.db import get_db
 from app.schemas.appointments import AppointmentBase, AppointmentCreate, AppointmentRead, AppointmentUpdate
-from app.services.appointments_services import AppointmentService
+from app.services.appoint.appointments_services import AppointmentService
 
 appoint_rounte = APIRouter()
 
@@ -12,15 +12,11 @@ appoint_rounte = APIRouter()
 async def create_appoint_endpoint(appoint: AppointmentCreate, db: Session = Depends(get_db)):
 
     service = AppointmentService(db)
-    db_appoint = service.create_appointment(appoint)
-
-    if db_appoint is None:
-        raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail= "Appointment is not found"
-        )
     
-    return db_appoint
+    try: 
+        return service.create_appointment(appoint)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 @appoint_rounte.get("/{appoint_id}", response_model=AppointmentRead)

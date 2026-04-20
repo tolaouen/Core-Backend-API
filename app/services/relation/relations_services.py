@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+from app.models.patients import Patient
 from app.models.relations import Relation
 from app.schemas.relations import RelationCreate, RelationRead, RelationUpdate, RelationBase
 from typing import List, Optional
@@ -14,10 +15,10 @@ class RelationsService:
         return self.db.query(Relation).filter(Relation.id == relation_id).first()
     
     def create_relation(self, relation: RelationCreate) -> Optional[Relation]:  
-        exist_relation = self.db.query(Relation).filter(Relation.full_name == relation.full_name).first()
+        exist_patient = self.db.query(Patient).filter(Patient.id == relation.patient_id).first()
 
-        if exist_relation:
-            raise ValueError("Relation already exists") 
+        if not exist_patient:
+            raise ValueError(f"Patient with id {relation.patient_id} doesn't exist")
         
         new_relation = Relation(
             full_name = relation.full_name,

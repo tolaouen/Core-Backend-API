@@ -6,7 +6,7 @@ class DoctorBase(BaseModel):
     full_name: str = Field(min_length=3, max_length=120)
     specialization: str = Field(min_length=3, max_length=120)
     experience_years: int = Field(ge=0)
-    license_number: Optional [str] = None
+    license_number: str
     started_at: Optional[datetime] = None
 
 class DoctorCreate(DoctorBase):

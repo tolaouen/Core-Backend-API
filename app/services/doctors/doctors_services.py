@@ -1,4 +1,6 @@
+
 from app.models.users import User
+from app.models.departments import Department
 from app.models.doctors import Doctor
 from app.schemas.doctors import DoctorCreate, DoctorBase, DoctorUpdate, DoctorRead
 from sqlalchemy.orm import Session
@@ -16,11 +18,17 @@ class DoctorService:
         return self.db.query(Doctor).filter(Doctor.id == doctor_id).first()
     
     def create_doctor(self, doctor: DoctorCreate) -> Optional[Doctor]:
+       if doctor.license_number and self.db.query(Doctor).filter(Doctor.license_number == doctor.license_number).first():
+           raise ValueError("Doctor with this license number already exists")
        
-       exist_doctor = self.db.query(Doctor).filter(Doctor.license_number == doctor.license_number).first()
-
-       if exist_doctor:
-           raise ValueError("Doctor already exists")
+       
+       user_exists = self.db.query(User).filter(User.id == doctor.user_id).first()
+       if not user_exists:
+           raise ValueError(f"User with id {doctor.user_id} does not exist")
+       
+       department_exists = self.db.query(Department).filter(Department.id == doctor.department_id).first()
+       if not department_exists:
+           raise ValueError(f"Department with id {doctor.department_id} does not exist")
        
        new_doctor = Doctor(
            full_name = doctor.full_name,
@@ -45,25 +53,25 @@ class DoctorService:
             raise None
         
         if doctor.full_name is not None:
-            doctor.full_name = db_doctor.full_name
+            db_doctor.full_name = doctor.full_name
         
         if doctor.specialization is not None:
-            doctor.specialization = db_doctor.specialization
+            db_doctor.specialization = doctor.specialization
         
         if doctor.experience_years is not None:
-            doctor.experience_years = db_doctor.experience_years
+            db_doctor.experience_years = doctor.experience_years
         
         if doctor.license_number is not None:
-            doctor.license_number = db_doctor.license_number
+            db_doctor.license_number = doctor.license_number
         
         if doctor.started_at is not None:
-            doctor.started_at = db_doctor.started_at
+            db_doctor.started_at = doctor.started_at
         
         if doctor.user_id is not None:
-            doctor.user_id = db_doctor.user_id
+            db_doctor.user_id = doctor.user_id
         
         if doctor.department_id is not None:
-            doctor.department_id = db_doctor.department_id
+            db_doctor.department_id = doctor.department_id
         
         self.db.commit()
         self.db.refresh(db_doctor)

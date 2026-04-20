@@ -3,7 +3,7 @@ from typing import List
 from fastapi import APIRouter, HTTPException, status, Depends
 from app.databases.db import get_db
 from app.schemas.doctors import DoctorUpdate, DoctorBase, DoctorCreate, DoctorRead
-from app.services.doctors_services import DoctorService
+from app.services.doctors.doctors_services import DoctorService
 
 doctor_route = APIRouter()
 
@@ -14,10 +14,11 @@ async def create_doctor_endpoint(
 ):
     
     service = DoctorService(db)
-    if service.get_doctor_by_id(doctor_id=doctor.id):
-        raise HTTPException(status_code=400, detail="Doctor already exists")
-    
-    return service.create_doctor(doctor)
+
+    try:
+        return service.create_doctor(doctor)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 @doctor_route.get("/{doctor_id}", response_model=DoctorRead)

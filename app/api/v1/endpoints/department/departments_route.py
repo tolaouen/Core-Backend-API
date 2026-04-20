@@ -3,7 +3,7 @@ from typing import List
 from sqlalchemy.orm import Session
 
 from app.schemas.departments import DepartmentBase, DepartmentCreate, DepartmentRead, DepartmentUpdate
-from app.services.departments_services import DepartmentService
+from app.services.department.departments_services import DepartmentService
 from app.databases.db import get_db
 
 depart_route = APIRouter()
@@ -11,15 +11,12 @@ depart_route = APIRouter()
 @depart_route.post("/", response_model=DepartmentRead)
 async def create_depart_endpoint(depart: DepartmentCreate, db: Session = Depends(get_db)):
     service = DepartmentService(db)
-    db_depart = service.create_department(depart)
+     
+    try: 
+        return service.create_department(depart)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
-    if db_depart is None:
-        raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail="Department is not found"
-        )
-
-    return db_depart
 
 @depart_route.get("/{depart_id}", response_model=DepartmentRead)
 async def get_depart_id_endpoint(depart_id: int, db: Session = Depends(get_db)):

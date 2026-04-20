@@ -1,3 +1,6 @@
+from app.models.doctors import Doctor
+from app.models.departments import Department
+from app.models.patients import Patient
 from sqlalchemy.orm import Session
 from app.models.appointments import Appointment
 from app.schemas.appointments import AppointmentBase, AppointmentCreate, AppointmentUpdate, AppointmentRead
@@ -14,6 +17,17 @@ class AppointmentService:
         return self.db.query(Appointment).filter(Appointment.id == appoint_id).first()
     
     def create_appointment(self, appoint: AppointmentCreate) -> Optional[Appointment]:
+        doctor_exist = self.db.query(Doctor).filter(Doctor.id == appoint.doctor_id).first()
+        if not doctor_exist:
+            raise ValueError(f"Doctor with id {appoint.doctor_id} doesn't exist")
+
+        patient_exist = self.db.query(Patient).filter(Patient.id == appoint.patient_id).first()
+        if not patient_exist:
+            raise ValueError(f"Patient with id {appoint.patient_id} doesn't exist")
+
+        department_exist = self.db.query(Department).filter(Department.id == appoint.department_id).first()
+        if not department_exist:
+            raise ValueError(f"Department with id {appoint.department_id} doesn't exist")
 
         new_appoint = Appointment(
             reason = appoint.reason,

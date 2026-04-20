@@ -1,3 +1,4 @@
+from app.models.users import User
 from sqlalchemy.orm import Session
 from app.models.departments import Department
 from app.schemas.departments import DepartmentBase, DepartmentCreate, DepartmentUpdate, DepartmentRead
@@ -14,6 +15,9 @@ class DepartmentService:
         return self.db.query(Department).filter(Department.id == department_id).first()
     
     def create_department(self, department: DepartmentCreate) -> Optional[Department]:
+        user_exist = self.db.query(User).filter(User.id == department.user_id).first()
+        if not user_exist:
+            raise ValueError(f"User with id {department.user_id} doesn't exist")
 
         new_department = Department(
             name = department.name,

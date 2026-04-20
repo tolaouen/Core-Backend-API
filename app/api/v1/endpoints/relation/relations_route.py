@@ -4,7 +4,7 @@ from typing import List
 
 from app.databases.db import get_db
 from app.schemas.relations import RelationBase, RelationCreate, RelationRead, RelationUpdate
-from app.services.relations_services import RelationsService
+from app.services.relation.relations_services import RelationsService
 
 relation_route = APIRouter()
 
@@ -12,9 +12,11 @@ relation_route = APIRouter()
 async def create_relotion_endpoint(relation: RelationCreate, db: Session = Depends(get_db)):
 
     service = RelationsService(db)
-    new_relation = service.create_relation(relation)
-
-    return new_relation
+    
+    try:
+        return service.create_relation(relation)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 @relation_route.get("/{relation_id}", response_model=RelationRead)
 async def get_relation_id_endpoint(relation_id: int, db: Session = Depends(get_db)):
