@@ -10,7 +10,7 @@ user_search_route = APIRouter()
 
 @user_search_route.get("/", response_model=List[UserRead])
 async def search_users_endpoint(
-    query: Optional[str] = None, 
+    query: str = None, 
     db: Session = Depends(get_db),
     current_user = Depends(require_roles("admin"))
 ):
