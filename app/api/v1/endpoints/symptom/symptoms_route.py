@@ -4,12 +4,12 @@ from typing import List
 
 from app.databases.db import get_db
 from app.schemas.symptoms import SymptomBase, SymptomCreate, SymptomRead, SymptomUpdate
-from app.services.sympton.symptoms_services import SymptomsService
+from app.services.symptom.symptoms_services import SymptomsService
 
 symptom_route = APIRouter()
 
 @symptom_route.post("/", response_model=SymptomRead)
-async def create_symptom_endpoind(symptom: SymptomCreate, db: Session = Depends(get_db)):
+async def create_symptom_endpoint(symptom: SymptomCreate, db: Session = Depends(get_db)):
 
     service = SymptomsService(db)
     db_symptom = service.create_symptom(symptom)

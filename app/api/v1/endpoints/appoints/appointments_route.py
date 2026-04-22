@@ -6,9 +6,9 @@ from app.databases.db import get_db
 from app.schemas.appointments import AppointmentBase, AppointmentCreate, AppointmentRead, AppointmentUpdate
 from app.services.appoint.appointments_services import AppointmentService
 
-appoint_rounte = APIRouter()
+appoint_route = APIRouter()
 
-@appoint_rounte.post("/", response_model=AppointmentRead)
+@appoint_route.post("/", response_model=AppointmentRead)
 async def create_appoint_endpoint(appoint: AppointmentCreate, db: Session = Depends(get_db)):
 
     service = AppointmentService(db)
@@ -19,7 +19,7 @@ async def create_appoint_endpoint(appoint: AppointmentCreate, db: Session = Depe
         raise HTTPException(status_code=400, detail=str(exc))
 
 
-@appoint_rounte.get("/{appoint_id}", response_model=AppointmentRead)
+@appoint_route.get("/{appoint_id}", response_model=AppointmentRead)
 async def get_appoint_id_endpoint(appoint_id: int, db: Session = Depends(get_db)):
 
     service = AppointmentService(db)
@@ -33,12 +33,12 @@ async def get_appoint_id_endpoint(appoint_id: int, db: Session = Depends(get_db)
     
     return db_appoint
 
-@appoint_rounte.get("/", response_model=List[AppointmentRead])
+@appoint_route.get("/", response_model=List[AppointmentRead])
 async def get_all_appoint_endpoint(db: Session = Depends(get_db)):
     service = AppointmentService(db)
     return service.get_all_appointment()
 
-@appoint_rounte.put("/{appoint_id}", response_model=AppointmentRead)
+@appoint_route.put("/{appoint_id}", response_model=AppointmentRead)
 async def update_appoint_endpoint(appoint_id: int, appoint: AppointmentUpdate, db: Session = Depends(get_db)):
 
     service = AppointmentService(db)
@@ -52,7 +52,7 @@ async def update_appoint_endpoint(appoint_id: int, appoint: AppointmentUpdate, d
     
     return db_appoint
 
-@appoint_rounte.delete("/{appoint_id}", response_model=AppointmentRead)
+@appoint_route.delete("/{appoint_id}", response_model=AppointmentRead)
 async def delete_appoint_endpoint(appoint_id: int, db: Session = Depends(get_db)):
 
     service = AppointmentService(db)

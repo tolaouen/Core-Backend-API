@@ -1,7 +1,5 @@
 from sqlalchemy.orm import Session
 from app.models.users import User
-from app.models.doctors import Doctor
-from app.models.patients import Patient
 from app.schemas.users import UserCreate, UserUpdate
 from typing import List, Optional
 from app.core.security import hash_password

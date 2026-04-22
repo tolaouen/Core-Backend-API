@@ -122,4 +122,3 @@ async def delete_user_endpoint(
         raise HTTPException(404, "User not found")
 
     return deleted_user
-
