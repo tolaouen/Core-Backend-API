@@ -16,13 +16,16 @@ class RoleService:
     def get_role_by_id(self, role_id: int) -> Optional[Role]:
         return self.db.query(Role).filter(Role.id == role_id).first()
     
-    def create_role(self, role: RoleCreate) ->Optional[Role]:
+    def create_role(self, role: RoleCreate) -> Optional[Role]:
+    # Check for duplicate name
+        existing = self.db.query(Role).filter(Role.name == role.name).first()
+        if existing:
+            raise ValueError(f"Role '{role.name}' already exists")
 
         new_role = Role(
-            name = role.name,
-            description = role.description,
-            status = role.status,
-            created_at = role.created_at
+            name=role.name,
+            description=role.description,
+            status=role.status,
         )
         self.db.add(new_role)
         self.db.commit()
@@ -43,9 +46,6 @@ class RoleService:
         
         if role.status is not None:
             db_role.status = role.status
-
-        if role.updated_at is not None:
-            db_role.updated_at = role.updated_at
 
         self.db.commit()
         self.db.refresh(db_role)

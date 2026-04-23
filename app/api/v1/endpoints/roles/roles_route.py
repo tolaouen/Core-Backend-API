@@ -16,22 +16,24 @@ role_route = APIRouter()
 @role_route.post(
     "/",
     response_model=RoleRead,
-    dependencies=[Depends(require_roles("admin"))]
 )
 async def create_role_endpoint(
     role: RoleCreate, 
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user = Depends(require_roles("admin"))
     
     ):
 
     service = RoleService(db)
-    new_role = service.create_role(role)
-    if new_role is None:
+    
+    try:
+        result = service.create_role(role)
+        return result
+    except Exception as e:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Role is not found",
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Role could not be created: {str(e)}"
         )
-    return new_role
 
 # Get
 @role_route.get(

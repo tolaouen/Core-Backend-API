@@ -9,7 +9,7 @@ from app.services.relation.relations_services import RelationsService
 relation_route = APIRouter()
 
 @relation_route.post("/", response_model=RelationRead)
-async def create_relotion_endpoint(relation: RelationCreate, db: Session = Depends(get_db)):
+async def create_relation_endpoint(relation: RelationCreate, db: Session = Depends(get_db)):
 
     service = RelationsService(db)
     
