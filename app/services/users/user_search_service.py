@@ -22,7 +22,8 @@ class UserSearchService:
                 or_(
                     User.username.ilike(f"%{query}%"),
                     User.email.ilike(f"%{query}%"),
-                    User.full_name.ilike(f"%{query}%"),
+                    User.first_name.ilike(f"%{query}%"),
+                    User.last_name.ilike(f"%{query}%"),
                     User.phone.ilike(f"%{query}%"), 
                 )
             )

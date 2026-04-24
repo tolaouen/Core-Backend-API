@@ -1,4 +1,7 @@
+import re
+
 from sqlalchemy import create_engine, text
+from sqlalchemy.engine.url import make_url
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
 from app.core.config import settings
@@ -13,6 +16,30 @@ else:
     print(f"❌ connected is false.")
 
 Base = declarative_base()
+
+
+def ensure_database_exists() -> None:
+    """Create target Postgres database when it doesn't exist yet."""
+    db_url = make_url(settings.DATABASE_URL)
+    target_db = db_url.database
+
+    if not target_db:
+        return
+
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", target_db):
+        raise RuntimeError(f"Unsupported database name: {target_db!r}")
+
+    admin_engine = create_engine(db_url.set(database="postgres"), isolation_level="AUTOCOMMIT")
+    try:
+        with admin_engine.connect() as conn:
+            exists = conn.execute(
+                text("SELECT 1 FROM pg_database WHERE datname = :db_name"),
+                {"db_name": target_db},
+            ).scalar()
+            if not exists:
+                conn.execute(text(f'CREATE DATABASE "{target_db}"'))
+    finally:
+        admin_engine.dispose()
 
 
 def ensure_default_roles(_db: Session | None = None) -> None:

@@ -12,18 +12,6 @@ This repository contains a FastAPI‑based backend for a hospital management sys
 - **Schemas:** Pydantic models under `app/schemas` for request validation and response serialization.
 - **Services:** Business logic resides in `app/services/*_services.py` classes.
 - **API structure:** Routers under `app/api/v1/endpoints`, included via `app/api/v1/api.py`.
-
-## High‑level Architecture
-
-```mermaid
-flowchart LR
-    Client -->|HTTP/JSON or form| FastAPI[FastAPI Server]
-    FastAPI -->|Depends(get_db)| DB[SQLAlchemy / Database]
-    FastAPI -->|Depends| Auth[Security / JWT]
-    FastAPI -->|calls| Services[Service Layer]
-    Services --> DB
-```
-
 ## Key Endpoints
 
 | Path                    | Method              | Description                     |

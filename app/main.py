@@ -7,7 +7,7 @@ from sqlalchemy.exc import OperationalError
 
 from app.core.config import settings
 from app.api.v1.api import api_route
-from app.databases.db import Base, engine, ensure_default_roles
+from app.databases.db import Base, engine, ensure_database_exists, ensure_default_roles
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -20,6 +20,7 @@ app = FastAPI(
 # create tables on startup, waiting for DB readiness
 @app.on_event("startup")
 def startup():
+    ensure_database_exists()
     # Wait for DB to be ready before creating tables (docker-compose may start app before postgres is fully ready)
     for attempt in range(15):
         try:

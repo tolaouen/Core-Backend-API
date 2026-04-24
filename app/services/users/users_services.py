@@ -53,7 +53,8 @@ class UserService:
         new_user = User(
             username=user.username,
             email=user.email,
-            full_name=user.full_name,
+            first_name=user.first_name,
+            last_name=user.last_name,
             password_hashed=hash_password(user.password),
             date_of_birth=user.date_of_birth,
             phone=user.phone,
@@ -79,11 +80,17 @@ class UserService:
         if user.email is not None:
             db_user.email = user.email
 
-        if user.full_name is not None:
-            db_user.full_name = user.full_name
+        if user.first_name is not None:
+            db_user.first_name = user.first_name
+
+        if user.last_name is not None:
+            db_user.last_name = user.last_name
 
         if user.date_of_birth is not None:
             db_user.date_of_birth = user.date_of_birth
+
+        if user.gender is not None:
+            db_user.gender = user.gender
 
         if user.phone is not None:
             db_user.phone = user.phone
@@ -100,6 +107,7 @@ class UserService:
 
         if user.role_id is not None:
             db_user.role_id = user.role_id
+
 
         if user.is_active is not None:
             db_user.is_active = user.is_active

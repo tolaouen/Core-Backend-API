@@ -5,7 +5,8 @@ from typing import Optional
 class UserBase(BaseModel):
     username: str = Field(min_length=3, max_length=90)
     email: EmailStr
-    full_name: str = Field(min_length=3, max_length=120)
+    first_name: str = Field(min_length=3, max_length=120)
+    last_name: str = Field(min_length=3, max_length=120)
     date_of_birth: Optional[datetime] = None
     phone: Optional[str] = Field(default=None, max_length=120)
 
@@ -17,12 +18,14 @@ class UserCreate(UserBase):
 class UserUpdate(BaseModel):
     username: Optional[str] = None
     email: Optional[EmailStr] = None
-    full_name: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
     date_of_birth: Optional[datetime] = None
     phone: Optional[str] = Field(default=None, max_length=120)
     password: Optional[str] = Field(default=None, min_length=6)
     verify_password: Optional[str] = Field(default=None, min_length=6)
     password_hashed: Optional[str] = None
+    gender: Optional[str] = None
     role_id: Optional[int] = None
     is_active: Optional[bool] = None
     updated_at: Optional[datetime] = None
