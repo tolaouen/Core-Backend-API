@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status, Depends
 from typing import List
 from sqlalchemy.orm import Session
 
-from app.schemas.users import UserUpdate, UserCreate, UserRead
+from app.schemas.users import UserUpdatePut, UserUpdatePatch, UserCreate, UserRead
 from app.services.users.users_services import UserService
 from app.databases.db import get_db
 from app.auth.deps import get_current_user
@@ -29,8 +29,17 @@ async def create_user_endpoint(
     if user.password != user.verify_password:
         raise HTTPException(status_code=400, detail="Password does not match")
 
-    # Admins may assign roles explicitly
     return service.create_user(user, allow_custom_role=True)
+
+
+@user_route.get("/", response_model=List[UserRead])
+async def get_user_all_endpoint(
+    current_user=Depends(require_roles("admin")),
+    db: Session = Depends(get_db),
+):
+    service = UserService(db)
+    return service.get_all_users()
+
 
 @user_route.get("/{user_id}", response_model=UserRead)
 async def get_user_id_endpoint(
@@ -43,14 +52,13 @@ async def get_user_id_endpoint(
 
     if user is None:
         raise HTTPException(
-            status_code= status.HTTP_404_NOT_FOUND,
-            detail = "User not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found"
         )
-    
-    # Only the owner or an admin (by role) can access the account
+
+    # Only the owner or an admin can access the account
     if current_user.id != user_id:
-        role = getattr(current_user, "role", None)
-        role_name = getattr(role, "name", None)
+        role_name = getattr(getattr(current_user, "role", None), "name", None)
         if role_name != "admin":
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
@@ -59,48 +67,62 @@ async def get_user_id_endpoint(
 
     return user
 
-@user_route.get("/", response_model=List[UserRead])
-async def get_user_all_endpoint(
-    current_user=Depends(require_roles("admin")),
-    db: Session = Depends(get_db),
-):
-    service = UserService(db)
-    return service.get_all_users()
-
 
 @user_route.put("/{user_id}", response_model=UserRead)
-async def update_user_endpoint(
+async def update_user_put_endpoint(
     user_id: int,
-    user: UserUpdate,
+    user: UserUpdatePut,
     current_user=Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = getattr(current_user, "role", None)
-    role_name = getattr(role, "name", None)
+    role_name = getattr(getattr(current_user, "role", None), "name", None)
 
-    # Only the owner or an admin can update
     if current_user.id != user_id and role_name != "admin":
         raise HTTPException(403, "Not authorized")
 
-    # Prevent privilege escalation: non-admins cannot change their own role
-    if user.role_id is not None and role_name != "admin":
-        raise HTTPException(403, "Only admins can change roles")
-
-    if user.password is not None or user.verify_password is not None:
-        if user.password is None or user.verify_password is None:
-            raise HTTPException(status_code=400, detail="Both password and verify_password are required to update credentials")
-        if user.password != user.verify_password:
-            raise HTTPException(status_code=400, detail="Password does not match")
+    if (user.role_id is not None or user.is_active is not None) and role_name != "admin":
+        raise HTTPException(403, "Only admins can change role or status")
 
     service = UserService(db)
-    updated_user = service.update_user(user_id, user)
+    try:
+        updated_user = service.update_user(user_id, user)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
     if not updated_user:
         raise HTTPException(404, "User not found")
 
     return updated_user
 
-    
+
+# ✅ Fixed: was using undefined `router`, wrong schema `UserUpdate`, missing auth and response_model
+@user_route.patch("/{user_id}", response_model=UserRead)
+async def update_user_patch_endpoint(
+    user_id: int,
+    user: UserUpdatePatch,
+    current_user=Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    role_name = getattr(getattr(current_user, "role", None), "name", None)
+
+    if current_user.id != user_id and role_name != "admin":
+        raise HTTPException(403, "Not authorized")
+
+    # Only admin can change role or active status via PATCH too
+    if (user.role_id is not None or user.is_active is not None) and role_name != "admin":
+        raise HTTPException(403, "Only admins can change role or status")
+
+    service = UserService(db)
+    try:
+        updated_user = service.update_user(user_id, user)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    if not updated_user:
+        raise HTTPException(404, "User not found")
+
+    return updated_user
+
 
 @user_route.delete("/{user_id}", response_model=UserRead)
 async def delete_user_endpoint(
@@ -108,9 +130,7 @@ async def delete_user_endpoint(
     current_user=Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-
-    role = getattr(current_user, "role", None)
-    role_name = getattr(role, "name", None)
+    role_name = getattr(getattr(current_user, "role", None), "name", None)
 
     if current_user.id != user_id and role_name != "admin":
         raise HTTPException(403, "Not authorized")

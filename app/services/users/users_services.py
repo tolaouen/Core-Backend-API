@@ -1,14 +1,14 @@
 from sqlalchemy.orm import Session
 from app.models.users import User
-from app.schemas.users import UserCreate, UserUpdate
-from typing import List, Optional
+from app.models.roles import Role
+from app.schemas.users import UserCreate, UserUpdatePut, UserUpdatePatch
+from typing import List, Optional, Union
 from app.core.security import hash_password
 from app.databases.db import ensure_default_roles
 
 
-
 # ------------------------
-# Users Service 
+# Users Service
 # ------------------------
 
 class UserService:
@@ -21,13 +21,16 @@ class UserService:
 
     def get_user_by_id(self, user_id: int) -> Optional[User]:
         return self.db.query(User).filter(User.id == user_id).first()
-    
+
     def get_user_by_email(self, email: str) -> Optional[User]:
         return self.db.query(User).filter(User.email == email).first()
-    
+
     def get_user_by_username(self, username: str) -> Optional[User]:
         return self.db.query(User).filter(User.username == username).first()
-    
+
+    def get_role_by_id(self, role_id: int) -> Optional[Role]:
+        return self.db.query(Role).filter(Role.id == role_id).first()
+
     def create_user(self, user: UserCreate, allow_custom_role: bool = False) -> User:
 
         if self.db.query(User).filter(User.email == user.email).first():
@@ -35,7 +38,7 @@ class UserService:
 
         if self.db.query(User).filter(User.username == user.username).first():
             raise ValueError("Username already exists")
-        
+
         if user.password != user.verify_password:
             raise ValueError("Password does not match")
 
@@ -66,60 +69,65 @@ class UserService:
         self.db.refresh(new_user)
 
         return new_user
-    
-    def update_user(self, user_id: int, user: UserUpdate) -> Optional[User]:
+
+    def update_user(self, user_id: int, user: Union[UserUpdatePut, UserUpdatePatch]) -> Optional[User]:
         db_user = self.get_user_by_id(user_id)
 
         if not db_user:
             return None
 
-        # Update only fields that were provided
-        if user.username is not None:
-            db_user.username = user.username
+        update_data = user.model_dump(exclude_unset=True)
 
-        if user.email is not None:
-            db_user.email = user.email
+        # Handle password update as a pair and only store a hash.
+        if "password" in update_data or "verify_password" in update_data:
+            password = update_data.get("password")
+            verify_password = update_data.get("verify_password")
 
-        if user.first_name is not None:
-            db_user.first_name = user.first_name
-
-        if user.last_name is not None:
-            db_user.last_name = user.last_name
-
-        if user.date_of_birth is not None:
-            db_user.date_of_birth = user.date_of_birth
-
-        if user.gender is not None:
-            db_user.gender = user.gender
-
-        if user.phone is not None:
-            db_user.phone = user.phone
-
-        if user.password is not None or user.verify_password is not None:
-            if user.password is None or user.verify_password is None:
+            if password is None or verify_password is None:
                 raise ValueError("Both password and verify_password are required to update credentials")
-            if user.password != user.verify_password:
-                raise ValueError("Password does not match")
-            db_user.password_hashed = hash_password(user.password)
+            if password != verify_password:
+                raise ValueError("Passwords do not match")
 
-        if user.password_hashed is not None:
-            db_user.password_hashed = hash_password(user.password_hashed)
+            db_user.password_hashed = hash_password(password)
 
-        if user.role_id is not None:
-            db_user.role_id = user.role_id
+        update_data.pop("password", None)
+        update_data.pop("verify_password", None)
 
+        if "email" in update_data and update_data["email"] != db_user.email:
+            if self.get_user_by_email(update_data["email"]):
+                raise ValueError("Email already exists")
 
-        if user.is_active is not None:
-            db_user.is_active = user.is_active
+        if "username" in update_data and update_data["username"] != db_user.username:
+            if self.get_user_by_username(update_data["username"]):
+                raise ValueError("Username already exists")
 
-        if user.updated_at is not None:
-            db_user.updated_at = user.updated_at
+        if "role_id" in update_data:
+            role_id = update_data["role_id"]
+            if role_id is None or role_id <= 0:
+                raise ValueError("Invalid role_id")
+            if not self.get_role_by_id(role_id):
+                raise ValueError(f"Role id {role_id} does not exist")
+
+        allowed_fields = {
+            "username",
+            "email",
+            "first_name",
+            "last_name",
+            "date_of_birth",
+            "phone",
+            "gender",
+            "role_id",
+            "is_active",
+        }
+
+        for field_name, value in update_data.items():
+            if field_name in allowed_fields:
+                setattr(db_user, field_name, value)
 
         self.db.commit()
         self.db.refresh(db_user)
 
         return db_user
-
 
     def delete_user(self, user_id: int) -> Optional[User]:
         user = self.get_user_by_id(user_id)
@@ -130,4 +138,3 @@ class UserService:
         self.db.delete(user)
         self.db.commit()
         return user
-

@@ -15,20 +15,23 @@ class UserCreate(UserBase):
     verify_password: str = Field(min_length=6)
     role_id: Optional[int] = None
 
-class UserUpdate(BaseModel):
-    username: Optional[str] = None
-    email: Optional[EmailStr] = None
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    date_of_birth: Optional[datetime] = None
-    phone: Optional[str] = Field(default=None, max_length=120)
-    password: Optional[str] = Field(default=None, min_length=6)
-    verify_password: Optional[str] = Field(default=None, min_length=6)
-    password_hashed: Optional[str] = None
-    gender: Optional[str] = None
+class UserUpdatePut(BaseModel):
     role_id: Optional[int] = None
     is_active: Optional[bool] = None
-    updated_at: Optional[datetime] = None
+
+class UserUpdatePatch(BaseModel):
+    username: Optional[str] = Field(default=None, min_length=3, max_length=90)
+    email: Optional[EmailStr] = None
+    first_name: Optional[str] = Field(default=None, min_length=2, max_length=120)
+    last_name: Optional[str] = Field(default=None, min_length=2, max_length=120)
+    date_of_birth: Optional[datetime] = None
+    phone: Optional[str] = Field(default=None, max_length=20)
+    gender: Optional[str] = Field(default=None, max_length=10)
+    role_id: Optional[int] = None
+    is_active: Optional[bool] = None
+    # ✅ Added: required for password update via PATCH
+    password: Optional[str] = Field(default=None, min_length=6)
+    verify_password: Optional[str] = Field(default=None, min_length=6)
 
 class UserRead(UserBase):
     id: int
@@ -45,4 +48,3 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     username: Optional[str] = None
-
