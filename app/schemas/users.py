@@ -8,6 +8,7 @@ class UserBase(BaseModel):
     first_name: str = Field(min_length=3, max_length=120)
     last_name: str = Field(min_length=3, max_length=120)
     date_of_birth: Optional[datetime] = None
+    gender: Optional[str] = None
     phone: Optional[str] = Field(default=None, max_length=120)
 
 class UserCreate(UserBase):

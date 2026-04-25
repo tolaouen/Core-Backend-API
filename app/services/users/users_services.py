@@ -60,6 +60,7 @@ class UserService:
             last_name=user.last_name,
             password_hashed=hash_password(user.password),
             date_of_birth=user.date_of_birth,
+            gender=user.gender,
             phone=user.phone,
             role_id=role_id
         )
