@@ -62,6 +62,9 @@ def ensure_default_roles(_db: Session | None = None) -> None:
                 """
             )
         )
+
+        # Note: do not alter legacy full_name here to avoid heavy ACCESS EXCLUSIVE
+        # locks during startup. Apply that as a one-time manual SQL patch instead.
         has_user_role = conn.execute(
             text("SELECT 1 FROM roles WHERE id = 1 LIMIT 1")
         ).fetchone()
@@ -70,6 +73,35 @@ def ensure_default_roles(_db: Session | None = None) -> None:
                 "Default roles were not seeded (missing id=1 in roles). "
                 "Check DATABASE_URL points at this stack's Postgres (in Docker use host `db`, not host.docker.internal)."
             )
+
+
+def ensure_schema_compatibility() -> None:
+    """Patch legacy deployments missing newer columns.
+
+    Some environments were initialized before the current ``users`` model fields
+    existed and have no Alembic revision history yet. This keeps deployments
+    running by adding missing columns in-place.
+    """
+    with engine.begin() as conn:
+        users_table = conn.execute(text("SELECT to_regclass('public.users')")).scalar()
+        if users_table is None:
+            return
+
+        conn.execute(
+            text(
+                """
+                ALTER TABLE users
+                ADD COLUMN IF NOT EXISTS first_name VARCHAR(120) NOT NULL DEFAULT '',
+                ADD COLUMN IF NOT EXISTS last_name VARCHAR(120) NOT NULL DEFAULT '',
+                ADD COLUMN IF NOT EXISTS date_of_birth TIMESTAMP NULL,
+                ADD COLUMN IF NOT EXISTS phone VARCHAR(120) NULL,
+                ADD COLUMN IF NOT EXISTS gender VARCHAR(60) NULL,
+                ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true,
+                ADD COLUMN IF NOT EXISTS created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+                ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+                """
+            )
+        )
 
 
 def get_db():

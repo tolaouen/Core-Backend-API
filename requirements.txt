@@ -1,6 +1,7 @@
 fastapi[standard]
 uvicorn
 sqlalchemy
+pytest
 python-jose[cryptography]
 bcrypt
 pydantic-settings

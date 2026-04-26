@@ -33,12 +33,33 @@ Each entity has a corresponding SQLAlchemy model and Pydantic schemas with `Base
 1. Create and activate a virtual environment: `python -m venv .venv && source .venv/bin/activate`
 2. Install dependencies: `pip install -r requirements.txt`
 3. Start a PostgreSQL server locally on `localhost:5432`, or run `docker compose up` to launch the project services.
-4. Start server: `uvicorn app.main:app --reload`
-5. Use `/docs` for interactive OpenAPI UI.
+4. Apply DB migrations: `python -m alembic upgrade head`
+5. Start server: `uvicorn app.main:app --reload`
+6. Use `/docs` for interactive OpenAPI UI.
 
 ## Testing
 
-Add unit tests under a `tests/` directory using `pytest` and FastAPI's `TestClient`.
+### Local migration + tests
+
+Run:
+
+`./scripts/run_local_checks.sh`
+
+This will:
+- apply migrations (`alembic upgrade head`)
+- run test suite (`pytest -q`)
+
+### Docker deploy + post-deploy tests
+
+Run:
+
+`./scripts/deploy_and_test_docker.sh`
+
+This will:
+- build and deploy containers (`docker compose up -d --build`)
+- apply migrations in the running web container
+- run tests in the running web container
+- run an HTTP smoke test after deploy succeeds
 
 ## Future Work
 
