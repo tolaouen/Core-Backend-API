@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from app.models.symptoms import Symptom
+from app.models.hostipal.symptoms import Symptom
 from app.schemas.symptoms import SymptomBase, SymptomCreate, SymptomUpdate, SymptomRead
 from typing import List, Optional
 

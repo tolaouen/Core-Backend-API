@@ -1,5 +1,5 @@
 from sqlalchemy import or_
-from app.models.users import User
+from app.models.hostipal.users import User
 from sqlalchemy.orm import Session
 
 class UserSearchService:

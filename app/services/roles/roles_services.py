@@ -3,7 +3,7 @@ from typing import List, Optional
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models.roles import Role
+from app.models.hostipal.roles import Role
 from app.schemas.roles import RoleBase, RoleCreate, RoleUpdate
 
 class RoleService:

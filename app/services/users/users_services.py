@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
-from app.models.users import User
-from app.models.roles import Role
+from app.models.hostipal.users import User
+from app.models.hostipal.roles import Role
 from app.schemas.users import UserCreate, UserUpdatePut, UserUpdatePatch
 from typing import List, Optional, Union
 from app.core.security import hash_password
