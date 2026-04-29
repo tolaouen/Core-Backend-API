@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status, Depends, Form
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from app.databases.db import get_db
-from app.models.users import User
+from app.models.hostipal.users import User
 from app.schemas.users import UserCreate, UserRead, Token
 from app.services.users.users_services import UserService
 from app.auth.deps import get_current_active_user, get_current_user

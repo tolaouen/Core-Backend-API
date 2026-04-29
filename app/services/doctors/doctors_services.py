@@ -1,7 +1,7 @@
 
-from app.models.users import User
-from app.models.departments import Department
-from app.models.doctors import Doctor
+from app.models.hostipal.users import User
+from app.models.hostipal.departments import Department
+from app.models.hostipal.doctors import Doctor
 from app.schemas.doctors import DoctorCreate, DoctorBase, DoctorUpdate, DoctorRead
 from sqlalchemy.orm import Session
 from typing import List, Optional
