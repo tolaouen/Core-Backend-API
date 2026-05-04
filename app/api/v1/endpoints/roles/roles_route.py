@@ -7,7 +7,7 @@ from app.auth.permissions import require_roles
 from app.databases.db import get_db
 from app.schemas.roles import RoleBase, RoleCreate, RoleUpdate, RoleRead
 from app.services.roles.roles_services import RoleService
-from app.models.hostipal.users import User
+from app.models.admins.users import User
 
 
 role_route = APIRouter()

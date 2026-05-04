@@ -1,7 +1,7 @@
 from fastapi import Depends, HTTPException, status
 
 from app.auth.deps import get_current_user
-from app.models.hostipal.users import User
+from app.models.admins.users import User
 
 
 def require_roles(*allowed_roles: str):

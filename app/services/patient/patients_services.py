@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
-from app.models.hostipal.users import User
-from app.models.hostipal.symptoms import Symptom
+from app.models.admins.users import User
+from app.models.admins.symptoms import Symptom
 from typing import List, Optional
-from app.models.hostipal.patients import Patient
+from app.models.admins.patients import Patient
 from app.schemas.patients import PatientCreate, PatientRead, PatientUpdate, PatientBase
 
 class PatientService:
