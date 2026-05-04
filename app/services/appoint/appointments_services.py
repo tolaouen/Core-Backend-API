@@ -1,8 +1,8 @@
-from app.models.hostipal.doctors import Doctor
-from app.models.hostipal.departments import Department
-from app.models.hostipal.patients import Patient
+from app.models.admins.doctors import Doctor
+from app.models.admins.departments import Department
+from app.models.admins.patients import Patient
 from sqlalchemy.orm import Session
-from app.models.hostipal.appointments import Appointment
+from app.models.admins.appointments import Appointment
 from app.schemas.appointments import AppointmentBase, AppointmentCreate, AppointmentUpdate, AppointmentRead
 from typing import List, Optional
 

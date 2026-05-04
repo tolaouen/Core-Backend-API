@@ -4,7 +4,7 @@ from jose import jwt, JWTError, ExpiredSignatureError
 from sqlalchemy.orm import Session
 
 from app.databases.db import get_db
-from app.models.hostipal.users import User
+from app.models.admins.users import User
 from app.core.security import settings
 
 

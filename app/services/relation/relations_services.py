@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
-from app.models.hostipal.patients import Patient
-from app.models.hostipal.relations import Relation
+from app.models.admins.patients import Patient
+from app.models.admins.relations import Relation
 from app.schemas.relations import RelationCreate, RelationRead, RelationUpdate, RelationBase
 from typing import List, Optional
 
