@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.databases.db import get_db
-from app.schemas.users import UserRead
+from app.schemas.admins.users import UserRead
 from app.services.users.user_search_service import UserSearchService
 from app.auth.permissions import require_roles
 

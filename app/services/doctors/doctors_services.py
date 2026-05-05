@@ -2,7 +2,7 @@
 from app.models.admins.users import User
 from app.models.admins.departments import Department
 from app.models.admins.doctors import Doctor
-from app.schemas.doctors import DoctorCreate, DoctorBase, DoctorUpdate, DoctorRead
+from app.schemas.admins.doctors import DoctorCreate, DoctorBase, DoctorUpdate, DoctorRead
 from sqlalchemy.orm import Session
 from typing import List, Optional
 

@@ -3,7 +3,7 @@ from typing import List
 from sqlalchemy.orm import Session
 
 from app.databases.db import get_db
-from app.schemas.patients import PatientBase, PatientCreate, PatientRead, PatientUpdate
+from app.schemas.admins.patients import PatientBase, PatientCreate, PatientRead, PatientUpdate
 from app.services.patient.patients_services import PatientService
 
 patient_route = APIRouter()

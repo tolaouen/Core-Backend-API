@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from app.models.admins.patients import Patient
 from app.models.admins.relations import Relation
-from app.schemas.relations import RelationCreate, RelationRead, RelationUpdate, RelationBase
+from app.schemas.admins.relations import RelationCreate, RelationRead, RelationUpdate, RelationBase
 from typing import List, Optional
 
 class RelationsService:

@@ -4,7 +4,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.admins.roles import Role
-from app.schemas.roles import RoleBase, RoleCreate, RoleUpdate
+from app.schemas.admins.roles import RoleBase, RoleCreate, RoleUpdate
 
 class RoleService:
     def __init__(self, db: Session):

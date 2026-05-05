@@ -3,7 +3,7 @@ from app.models.admins.users import User
 from app.models.admins.symptoms import Symptom
 from typing import List, Optional
 from app.models.admins.patients import Patient
-from app.schemas.patients import PatientCreate, PatientRead, PatientUpdate, PatientBase
+from app.schemas.admins.patients import PatientCreate, PatientRead, PatientUpdate, PatientBase
 
 class PatientService:
     def __init__(self, db: Session):

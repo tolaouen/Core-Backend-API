@@ -1,7 +1,7 @@
 from app.models.admins.users import User
 from sqlalchemy.orm import Session
 from app.models.admins.departments import Department
-from app.schemas.departments import DepartmentBase, DepartmentCreate, DepartmentUpdate, DepartmentRead
+from app.schemas.admins.departments import DepartmentBase, DepartmentCreate, DepartmentUpdate, DepartmentRead
 from typing import List, Optional
 
 class DepartmentService:
