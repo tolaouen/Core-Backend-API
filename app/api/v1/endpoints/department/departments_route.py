@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status, Depends
 from typing import List
 from sqlalchemy.orm import Session
 
-from app.schemas.departments import DepartmentBase, DepartmentCreate, DepartmentRead, DepartmentUpdate
+from app.schemas.admins.departments import DepartmentBase, DepartmentCreate, DepartmentRead, DepartmentUpdate
 from app.services.department.departments_services import DepartmentService
 from app.databases.db import get_db
 

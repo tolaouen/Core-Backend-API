@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from app.models.admins.symptoms import Symptom
-from app.schemas.symptoms import SymptomBase, SymptomCreate, SymptomUpdate, SymptomRead
+from app.schemas.admins.symptoms import SymptomBase, SymptomCreate, SymptomUpdate, SymptomRead
 from typing import List, Optional
 
 class SymptomsService:

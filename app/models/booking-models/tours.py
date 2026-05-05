@@ -5,4 +5,9 @@ from app.databases.db import Base
 class Tour(Base):
     __tablename__ = "tours"
 
-    id = Column(Integer, )
+    id = Column(Integer, primary_key=True, unique=True)
+    tour_type = Column(String(120), nullable=False, default=None)
+    name = Column(String(120), nullable=False, default=None)
+    description = Column(String(120), nullable=False)
+
+    booking = relationship("Booking", back_populates="tour")
