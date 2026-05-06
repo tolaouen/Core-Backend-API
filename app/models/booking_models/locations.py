@@ -2,7 +2,7 @@ from sqlalchemy import Integer, String, Column, Boolean
 from sqlalchemy.orm import relationship
 from app.databases.db import Base
 
-class Location(Base) :
+class Location(Base):
     __tablename__ = "locations"
 
     id = Column(Integer, primary_key=True, unique=True)
@@ -13,5 +13,3 @@ class Location(Base) :
 
 
     resort = relationship("Resort", back_populates="location") 
-
-    
