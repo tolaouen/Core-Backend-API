@@ -3,7 +3,7 @@ from typing import List
 from fastapi import APIRouter, HTTPException, status, Depends
 from app.databases.db import get_db
 from app.schemas.admins.doctors import DoctorUpdate, DoctorBase, DoctorCreate, DoctorRead
-from app.services.doctors.doctors_services import DoctorService
+from app.services.Admin.doctors_services import DoctorService
 
 doctor_route = APIRouter()
 

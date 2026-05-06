@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.databases.db import get_db
 from app.models.admins.users import User
 from app.schemas.admins.users import UserCreate, UserRead, Token
-from app.services.users.users_services import UserService
+from app.services.Admin.users_services import UserService
 from app.auth.deps import get_current_active_user, get_current_user
 from app.core.security import create_access_token, verify_password
 

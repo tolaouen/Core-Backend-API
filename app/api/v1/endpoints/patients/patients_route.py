@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.databases.db import get_db
 from app.schemas.admins.patients import PatientBase, PatientCreate, PatientRead, PatientUpdate
-from app.services.patient.patients_services import PatientService
+from app.services.Admin.patients_services import PatientService
 
 patient_route = APIRouter()
 
