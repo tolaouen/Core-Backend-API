@@ -16,9 +16,9 @@ class Resort(Base):
     full_price = Column(Float, nullable=False, default=None)
     discount = Column(Float, nullable=False, default=None)
     wifi_status = Column(Boolean, default=None)
-    parking = Column(Boolean, default=None),
-    time_open = Column(DateTime, default=datetime.utcnow())
-    time_close = Column(DateTime, default=datetime.utcnow())
+    parking = Column(Boolean, default=None)
+    time_open = Column(String(60), default=None, nullable=False)
+    time_close = Column(String(60), default=None, nullable=False)
     status = Column(String(60), nullable=False, unique=True)
 
     locations = relationship("Location", back_populates="resort")
