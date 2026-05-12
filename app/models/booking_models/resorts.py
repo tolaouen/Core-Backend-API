@@ -21,4 +21,6 @@ class Resort(Base):
     time_close = Column(String(60), default=None, nullable=False)
     status = Column(String(60), nullable=False, unique=True)
 
-    locations = relationship("Location", back_populates="resort")
+    location = relationship("Location", back_populates="resort")
+    bookings = relationship("Booking", back_populates="resort")
+    tours = relationship("Tour", back_populates="resort") 
