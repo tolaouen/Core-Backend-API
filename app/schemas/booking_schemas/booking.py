@@ -13,7 +13,9 @@ class BookingCreate(BookingBase):
 class BookingUpdate(BookingBase):
     resort_id: Optional[int] = None
     tour_id: Optional[int] = None
-    updated_at: Optional[datetime] = None
+    payment_status: Optional[bool] = None
+    booking_day: Optional[int] = None
+
 
 class BookingRead(BookingBase):
     id: int

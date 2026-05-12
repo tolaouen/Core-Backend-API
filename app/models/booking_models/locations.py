@@ -12,4 +12,4 @@ class Location(Base):
     cover_image = Column(String(120), nullable=False)  
 
 
-    resort = relationship("Resort", back_populates="location") 
+    resorts = relationship("Resort", back_populates="location") 

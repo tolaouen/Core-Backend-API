@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.databases.db import get_db
 from app.schemas.admins.appointments import AppointmentBase, AppointmentCreate, AppointmentRead, AppointmentUpdate
-from app.services.appoint.appointments_services import AppointmentService
+from app.services.Admin.appointments_services import AppointmentService
 
 appoint_route = APIRouter()
 

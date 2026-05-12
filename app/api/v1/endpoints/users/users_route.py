@@ -3,7 +3,7 @@ from typing import List
 from sqlalchemy.orm import Session
 
 from app.schemas.admins.users import UserUpdatePut, UserUpdatePatch, UserCreate, UserRead
-from app.services.users.users_services import UserService
+from app.services.Admin.users_services import UserService
 from app.databases.db import get_db
 from app.auth.deps import get_current_user
 from app.auth.permissions import require_roles

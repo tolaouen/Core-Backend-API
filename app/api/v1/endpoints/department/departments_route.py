@@ -3,7 +3,7 @@ from typing import List
 from sqlalchemy.orm import Session
 
 from app.schemas.admins.departments import DepartmentBase, DepartmentCreate, DepartmentRead, DepartmentUpdate
-from app.services.department.departments_services import DepartmentService
+from app.services.Admin.departments_services import DepartmentService
 from app.databases.db import get_db
 
 depart_route = APIRouter()

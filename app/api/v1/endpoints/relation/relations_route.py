@@ -4,7 +4,7 @@ from typing import List
 
 from app.databases.db import get_db
 from app.schemas.admins.relations import RelationBase, RelationCreate, RelationRead, RelationUpdate
-from app.services.relation.relations_services import RelationsService
+from app.services.Admin.relations_services import RelationsService
 
 relation_route = APIRouter()
 

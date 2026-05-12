@@ -4,7 +4,7 @@ from typing import List
 
 from app.databases.db import get_db
 from app.schemas.admins.symptoms import SymptomBase, SymptomCreate, SymptomRead, SymptomUpdate
-from app.services.symptom.symptoms_services import SymptomsService
+from app.services.Admin.symptoms_services import SymptomsService
 
 symptom_route = APIRouter()
 
