@@ -44,7 +44,7 @@ class BookingService:
         db_booking = self.get_booking_by_id(booking_id)
 
         if not db_booking:
-            return None
+            raise ValueError("Booking not Found")
 
         if booking_data.booking_day is not None:
             db_booking.booking_day = booking_data.booking_day
@@ -61,7 +61,7 @@ class BookingService:
         db_booking = self.get_booking_by_id(booking_id)
 
         if not db_booking:
-            return None
+            raise ValueError("Booking not Found")
         
         self.db.delete(db_booking)
         self.db.commit()

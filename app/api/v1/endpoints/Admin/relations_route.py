@@ -31,7 +31,7 @@ async def get_relation_all_endpoint(db: Session = Depends(get_db)):
     service = RelationsService(db)
     return service.get_all_relation()
 
-@relation_route.put("/{ralation_id}", response_model=RelationRead)
+@relation_route.put("/{relation_id}", response_model=RelationRead)
 async def update_relation_endpoint(relation_id: int,  relation: RelationUpdate, db: Session = Depends(get_db)):
 
     service = RelationsService(db)
