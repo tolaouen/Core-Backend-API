@@ -19,7 +19,7 @@ async def create_resort_endpoint(resort_data: ResortCreate, db: Session = Depend
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     
 
-@resort_route.get("/", response_model=ResortRead)
+@resort_route.get("/", response_model=List[ResortRead])
 async def get_resort_endpoint(db: Session = Depends(get_db)):
     
     service = ResortServices(db)

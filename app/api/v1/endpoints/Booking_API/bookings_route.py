@@ -45,7 +45,7 @@ async def update_booking_endpoint(booking_id: int, booking_data: BookingUpdate, 
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
 
 @booking_route.delete("/{booking_id}", response_model=BookingRead)
-async def delete_booking_endpoint(booking_id: int, db: Session = Depends(db)):
+async def delete_booking_endpoint(booking_id: int, db: Session = Depends(get_db)):
 
     service = BookingService(db)
 

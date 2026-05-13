@@ -9,9 +9,18 @@ from app.api.v1.endpoints.Admin import roles_route
 from app.api.v1.endpoints.Admin import symptoms_route
 from app.api.v1.endpoints.Admin import users_search
 
+# Booking Endpoint
+
+from app.api.v1.endpoints.Booking_API import tours_route
+from app.api.v1.endpoints.Booking_API import bookings_route
+from app.api.v1.endpoints.Booking_API import resorts_route
+from app.api.v1.endpoints.Booking_API import locations_route
+
+
 
 api_route = APIRouter()
 
+# Admin api endpoint
 api_route.include_router(auth.router, prefix="/auth", tags=["auth"])
 api_route.include_router(users_route.user_route, prefix="/user", tags=["user"])
 api_route.include_router(users_search.user_search_route, prefix="/user/search", tags=["user"])
@@ -22,3 +31,11 @@ api_route.include_router(symptoms_route.symptom_route, prefix="/symptom", tags=[
 api_route.include_router(departments_route.depart_route, prefix="/department", tags=["department"])
 api_route.include_router(appointments_route.appoint_route, prefix="/appointment", tags=["appointment"])
 api_route.include_router(roles_route.role_route, prefix="/role", tags=["role"])
+
+
+# Booking api endpoint
+
+api_route.include_router(resorts_route.resort_route, prefix="/resort", tags=["resort"])
+api_route.include_router(tours_route.tour_route, prefix="/tour", tags=["tour"])
+api_route.include_router(bookings_route.booking_route, prefix="/booking")
+api_route.include_router(locations_route.location_route, prefix="/location")
