@@ -8,14 +8,16 @@ class TourBase(BaseModel):
     
 
 class TourCreate(TourBase):
-    pass
+    resort_id: int
 
 class TourUpdate(TourBase):
+    resort_id: Optional[int] = None
     tour_type: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
 
 class TourRead(TourBase):
     id: int
+    resort_id: int
 
     model_config = {"from_attributes": True}

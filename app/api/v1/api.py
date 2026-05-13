@@ -1,13 +1,13 @@
 from fastapi import APIRouter
-from app.api.v1.endpoints.relation import (relations_route)
-from app.api.v1.endpoints.appoints import appointments_route
-from app.api.v1.endpoints.auth import auth
-from app.api.v1.endpoints.department import departments_route
-from app.api.v1.endpoints.doctor import doctors_route
-from app.api.v1.endpoints.patients.patients_route import patient_route
-from app.api.v1.endpoints.roles import roles_route
-from app.api.v1.endpoints.symptom import symptoms_route
-from app.api.v1.endpoints.users import users_route, users_search
+from app.api.v1.endpoints.Admin import (relations_route, users_route)
+from app.api.v1.endpoints.Admin import appointments_route
+from app.api.v1.endpoints.Admin import auth
+from app.api.v1.endpoints.Admin import departments_route
+from app.api.v1.endpoints.Admin import doctors_route
+from app.api.v1.endpoints.Admin.patients_route import patient_route
+from app.api.v1.endpoints.Admin import roles_route
+from app.api.v1.endpoints.Admin import symptoms_route
+from app.api.v1.endpoints.Admin import users_search
 
 
 api_route = APIRouter()
