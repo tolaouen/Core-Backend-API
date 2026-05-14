@@ -16,5 +16,5 @@ class Booking(Base):
     booking_day = Column(Integer, nullable=True)
     booking_at = Column(DateTime, default=datetime.utcnow)
 
-    resort = relationship("Resort", back_populates="booking")
-    tour = relationship("Tour", back_populates="booking")
+    resort = relationship("Resort", back_populates="bookings")
+    tour = relationship("Tour", back_populates="bookings")

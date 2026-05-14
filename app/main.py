@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm import configure_mappers
 
 from app.core.config import settings
 from app.api.v1.api import api_route
@@ -39,6 +40,7 @@ def startup():
             time.sleep(2)
 
     Base.metadata.create_all(bind=engine)
+    configure_mappers()
     ensure_schema_compatibility()
     ensure_default_roles()
 

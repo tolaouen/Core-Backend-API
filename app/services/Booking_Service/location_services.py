@@ -15,7 +15,7 @@ class LocationServices:
     def get_location_by_id(self, location_id: int) -> Optional[Location]:
         return self.db.query(Location).filter(Location.id == location_id).first()
     
-    def create_location_by_id(self, location_data: LocationCreate) -> Optional[Location]:
+    def create_location(self, location_data: LocationCreate) -> Optional[Location]:
 
         new_location = Location(
             location_name = location_data.location_name,

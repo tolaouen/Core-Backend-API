@@ -13,4 +13,5 @@ class Tour(Base):
     name = Column(String(120), nullable=False, default=None)
     description = Column(String(255), nullable=False)
 
-    resort = relationship("Resort", back_populates="tour")
+    resort = relationship("Resort", back_populates="tours")
+    bookings = relationship("Booking", back_populates="tour")
