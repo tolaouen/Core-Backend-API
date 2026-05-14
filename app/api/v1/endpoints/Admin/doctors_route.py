@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, status, Depends
 from app.databases.db import get_db
 from app.schemas.admins.doctors import DoctorUpdate, DoctorBase, DoctorCreate, DoctorRead
 from app.services.Admin.doctors_services import DoctorService
+from app.utils.response import error_response, ErrorCode
 
 doctor_route = APIRouter()
 
@@ -28,8 +29,8 @@ async def get_doctor_id_endpoint(doctor_id: int, db: Session = Depends(get_db)):
 
     if doctor is None:
         raise HTTPException(
-            status_code= status.HTTP_404_NOT_FOUND,
-            detail = "Doctor not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Doctor not found"
         )
     return doctor
 
@@ -50,7 +51,10 @@ async def update_doctor_endpoint(
     updated_doctor = service.update_doctor(doctor_id, doctor)
 
     if not updated_doctor:
-        raise HTTPException(404, "Doctor not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Doctor not found"
+        )
 
     return updated_doctor
 
@@ -64,6 +68,9 @@ async def delete_doctor_endpoint(
     deleted_doctor = service.delete_doctor(doctor_id)     
 
     if deleted_doctor is None:
-        raise HTTPException(404, "Doctor not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Doctor not found"
+        )
 
     return deleted_doctor

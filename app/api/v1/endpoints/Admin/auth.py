@@ -7,6 +7,7 @@ from app.schemas.admins.users import UserCreate, UserRead, Token
 from app.services.Admin.users_services import UserService
 from app.auth.deps import get_current_active_user, get_current_user
 from app.core.security import create_access_token, verify_password
+from app.utils.response import error_response, ErrorCode
 
 router = APIRouter()
 
@@ -16,10 +17,16 @@ async def register(user_data: UserCreate, db: Session = Depends(get_db)):
     service = UserService(db)
 
     if service.get_user_by_email(email=user_data.email):
-        raise HTTPException(status_code=400, detail="Email already registered")
+        raise HTTPException(
+            status_code=409,
+            detail="Email already registered"
+        )
     
     if service.get_user_by_username(username=user_data.username):
-        raise HTTPException(status_code=400, detail="Username already registered")
+        raise HTTPException(
+            status_code=409,
+            detail="Username already registered"
+        )
     
     # Registration should always create a regular user (role_id defaults to 1 inside the service).
     user = service.create_user(user=user_data, allow_custom_role=False)
@@ -47,18 +54,21 @@ async def login(
 
     if not user:
         raise HTTPException(
-            status_code=400, 
-            detail="Incorrect email or password", 
+            status_code=401,
+            detail="Invalid credentials",
             headers={"WWW-Authenticate": "Bearer"}
-            )
+        )
 
     if not user.is_active:
-        raise HTTPException(status_code=400, detail="Inactive user")
+        raise HTTPException(
+            status_code=403,
+            detail="User account is disabled"
+        )
 
     if not verify_password(form_data.password, user.password_hashed):
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password",
+            status_code=401,
+            detail="Invalid credentials",
             headers={"WWW-Authenticate": "Bearer"},
         )
 

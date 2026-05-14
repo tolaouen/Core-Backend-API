@@ -7,6 +7,7 @@ from app.services.Admin.users_services import UserService
 from app.databases.db import get_db
 from app.auth.deps import get_current_user
 from app.auth.permissions import require_roles
+from app.utils.response import error_response, ErrorCode
 
 
 user_route = APIRouter()
@@ -21,10 +22,10 @@ async def create_user_endpoint(
     service = UserService(db)
 
     if service.get_user_by_email(email=user.email):
-        raise HTTPException(status_code=400, detail="Email already registered")
+        raise HTTPException(status_code=409, detail="Email already registered")
 
     if service.get_user_by_username(username=user.username):
-        raise HTTPException(status_code=400, detail="Username already registered")
+        raise HTTPException(status_code=409, detail="Username already registered")
 
     if user.password != user.verify_password:
         raise HTTPException(status_code=400, detail="Password does not match")
@@ -78,10 +79,16 @@ async def update_user_put_endpoint(
     role_name = getattr(getattr(current_user, "role", None), "name", None)
 
     if current_user.id != user_id and role_name != "admin":
-        raise HTTPException(403, "Not authorized")
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not authorized"
+        )
 
     if (user.role_id is not None or user.is_active is not None) and role_name != "admin":
-        raise HTTPException(403, "Only admins can change role or status")
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only admins can change role or status"
+        )
 
     service = UserService(db)
     try:
@@ -90,7 +97,10 @@ async def update_user_put_endpoint(
         raise HTTPException(status_code=400, detail=str(e))
 
     if not updated_user:
-        raise HTTPException(404, "User not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found"
+        )
 
     return updated_user
 
@@ -106,11 +116,17 @@ async def update_user_patch_endpoint(
     role_name = getattr(getattr(current_user, "role", None), "name", None)
 
     if current_user.id != user_id and role_name != "admin":
-        raise HTTPException(403, "Not authorized")
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not authorized"
+        )
 
     # Only admin can change role or active status via PATCH too
     if (user.role_id is not None or user.is_active is not None) and role_name != "admin":
-        raise HTTPException(403, "Only admins can change role or status")
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only admins can change role or status"
+        )
 
     service = UserService(db)
     try:
@@ -119,7 +135,10 @@ async def update_user_patch_endpoint(
         raise HTTPException(status_code=400, detail=str(e))
 
     if not updated_user:
-        raise HTTPException(404, "User not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found"
+        )
 
     return updated_user
 
@@ -133,12 +152,18 @@ async def delete_user_endpoint(
     role_name = getattr(getattr(current_user, "role", None), "name", None)
 
     if current_user.id != user_id and role_name != "admin":
-        raise HTTPException(403, "Not authorized")
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not authorized"
+        )
 
     service = UserService(db)
     deleted_user = service.delete_user(user_id)
 
     if not deleted_user:
-        raise HTTPException(404, "User not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found"
+        )
 
     return deleted_user

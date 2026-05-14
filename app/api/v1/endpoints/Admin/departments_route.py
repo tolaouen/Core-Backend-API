@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.schemas.admins.departments import DepartmentBase, DepartmentCreate, DepartmentRead, DepartmentUpdate
 from app.services.Admin.departments_services import DepartmentService
 from app.databases.db import get_db
+from app.utils.response import error_response, ErrorCode
 
 depart_route = APIRouter()
 
@@ -26,8 +27,8 @@ async def get_depart_id_endpoint(depart_id: int, db: Session = Depends(get_db)):
 
     if db_depart is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail="Department is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Department not found"
         )
 
     return db_depart
@@ -46,8 +47,8 @@ async def update_depart_endpoint(depart_id: int, depart: DepartmentUpdate, db: S
 
     if db_depart is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail="Department is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Department not found"
         )
 
     return db_depart
@@ -59,8 +60,8 @@ async def delete_depart_endpoint(depart_id: int, db: Session = Depends(get_db)):
 
     if db_depart is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail="Department is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Department not found"
         )
 
     return db_depart

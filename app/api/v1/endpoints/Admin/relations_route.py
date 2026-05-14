@@ -5,6 +5,7 @@ from typing import List
 from app.databases.db import get_db
 from app.schemas.admins.relations import RelationBase, RelationCreate, RelationRead, RelationUpdate
 from app.services.Admin.relations_services import RelationsService
+from app.utils.response import error_response, ErrorCode
 
 relation_route = APIRouter()
 
@@ -39,8 +40,8 @@ async def update_relation_endpoint(relation_id: int,  relation: RelationUpdate, 
 
     if update_relation is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND, 
-            detail = "Relation is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Relation not found"
         )
     
     return update_relation
@@ -54,7 +55,7 @@ async def delete_relation_endpoint(relation_id: int, db: Session = Depends(get_d
     if db_relation is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail= "Relation is not found"
+            detail="Relation not found"
         )
 
     return db_relation

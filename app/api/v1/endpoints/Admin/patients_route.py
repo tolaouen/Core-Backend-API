@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.databases.db import get_db
 from app.schemas.admins.patients import PatientBase, PatientCreate, PatientRead, PatientUpdate
 from app.services.Admin.patients_services import PatientService
+from app.utils.response import error_response, ErrorCode
 
 patient_route = APIRouter()
 
@@ -26,8 +27,8 @@ async def get_patient_id_endpoint(patient_id: int, db: Session = Depends(get_db)
 
     if db_patient is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail ="Patient is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Patient not found"
         )
     
     return db_patient
@@ -43,10 +44,10 @@ async def update_patient_endpoint(patient_id: int, patient: PatientUpdate, db: S
     service = PatientService(db)
     update_patient = service.update_patient(patient_id, patient)
 
-    if update_patient is None :
+    if update_patient is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail= "Patient is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Patient not found"
         )
 
     return update_patient
@@ -59,8 +60,8 @@ async def delete_patient_endpoint(patient_id: int, db: Session = Depends(get_db)
 
     if db_patient is None:
         raise HTTPException(
-            status_code= status.HTTP_404_NOT_FOUND,
-            detail = "Patient is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Patient not found"
         )
     
     return db_patient
