@@ -37,5 +37,5 @@ api_route.include_router(roles_route.role_route, prefix="/role", tags=["role"])
 
 api_route.include_router(resorts_route.resort_route, prefix="/resort", tags=["resort"])
 api_route.include_router(tours_route.tour_route, prefix="/tour", tags=["tour"])
-api_route.include_router(bookings_route.booking_route, prefix="/booking")
-api_route.include_router(locations_route.location_route, prefix="/location")
+api_route.include_router(bookings_route.booking_route, prefix="/booking", tags=["booking"])
+api_route.include_router(locations_route.location_route, prefix="/location", tags=["location"])
