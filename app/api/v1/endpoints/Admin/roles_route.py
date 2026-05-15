@@ -8,6 +8,7 @@ from app.databases.db import get_db
 from app.schemas.admins.roles import RoleBase, RoleCreate, RoleUpdate, RoleRead
 from app.services.Admin.roles_services import RoleService
 from app.models.admins.users import User
+from app.utils.response import error_response, ErrorCode
 
 
 role_route = APIRouter()
@@ -32,7 +33,7 @@ async def create_role_endpoint(
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Role could not be created: {str(e)}"
+            detail="Role could not be created"
         )
 
 # Get
@@ -47,7 +48,7 @@ async def get_role_id_endpoint(role_id: int, db: Session = Depends(get_db)):
     if db_role is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Role is not found",
+            detail="Role not found",
         )
 
     return db_role
@@ -74,7 +75,7 @@ async def update_role_endpoint(role_id: int, role: RoleUpdate, db: Session = Dep
     if db_role is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Role is not found",
+            detail="Role not found",
         )
     return db_role
 
@@ -99,6 +100,6 @@ async def delete_role_endpoint(role_id: int, db: Session = Depends(get_db)):
     if db_role is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Role is not found",
+            detail="Role not found",
         )
     return db_role

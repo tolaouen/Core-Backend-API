@@ -5,6 +5,7 @@ from typing import List
 from app.databases.db import get_db
 from app.schemas.admins.symptoms import SymptomBase, SymptomCreate, SymptomRead, SymptomUpdate
 from app.services.Admin.symptoms_services import SymptomsService
+from app.utils.response import error_response, ErrorCode
 
 symptom_route = APIRouter()
 
@@ -16,8 +17,8 @@ async def create_symptom_endpoint(symptom: SymptomCreate, db: Session = Depends(
 
     if db_symptom is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail="Symptom is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Symptom not found"
         )
 
     return db_symptom
@@ -30,8 +31,8 @@ async def get_symptom_id_endpoint(symptom_id: int, db: Session = Depends(get_db)
 
     if db_symptom is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail="Symptom is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Symptom not found"
         )
     
     return db_symptom
@@ -50,8 +51,8 @@ async def update_symptom_endpoint(symptom_id: int, symptom: SymptomUpdate, db: S
 
     if db_symptom is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail="Symptom is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Symptom not found"
         )
     return db_symptom
 
@@ -63,7 +64,7 @@ async def delete_symptom_endpoint(symptom_id: int, db: Session = Depends(get_db)
 
     if db_symptom is None:
         raise HTTPException(
-            status_code = status.HTTP_404_NOT_FOUND,
-            detail="Symptom is not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Symptom not found"
         )
     return db_symptom
