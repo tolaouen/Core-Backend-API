@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     POSTGRES_DB: str = Field(..., env="POSTGRES_DB")
     HOST: str = Field(default="localhost", env="HOST")
     PORT: int = Field(default=5432, env="PORT")
-    DATABASE_URL: Optional[str] = Field(None, env="DATABASE_URL")
+    DATABASE_URL: Optional[str] = Field(default="postgresql://neondb_owner:npg_dv6Mxkc4CBUJ@ep-dry-haze-ao75mc3e-pooler.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require", env="DATABASE_URL")
 
     DEBUG: bool = Field(default=False, env="DEBUG")
     ENVIRONMENT: str = Field(default="development", env="ENVIRONMENT")
