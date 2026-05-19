@@ -103,6 +103,10 @@ def ensure_schema_compatibility() -> None:
             )
         )
 
+        resorts_table = conn.execute(text("SELECT to_regclass('public.resorts')")).scalar()
+        if resorts_table is not None:
+            conn.execute(text("ALTER TABLE resorts DROP CONSTRAINT IF EXISTS resorts_status_key"))
+
 
 def get_db():
     db = SessionLocal()

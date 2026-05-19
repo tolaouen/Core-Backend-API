@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Boolean, Float, ForeignKey, Integer, DateTime
+from sqlalchemy import Column, String, Boolean, Float, ForeignKey, Integer, DateTime, Text
 from datetime import datetime
 from sqlalchemy.orm import relationship
 from app.databases.db import Base
@@ -9,17 +9,17 @@ class Resort(Base):
     id = Column(Integer, primary_key=True, unique=True)
     # Foreign Key from location
     location_id = Column(Integer, ForeignKey("locations.id"), nullable=True)
-
+    
     name = Column(String(120), nullable=False, default=None)
     phone = Column(String(120), nullable=False, default=None)
-    cover_image = Column(String(120), nullable=False)
+    cover_image = Column(Text, nullable=True)
     full_price = Column(Float, nullable=False, default=None)
     discount = Column(Float, nullable=False, default=None)
     wifi_status = Column(Boolean, default=None)
     parking = Column(Boolean, default=None)
     time_open = Column(String(60), default=None, nullable=False)
     time_close = Column(String(60), default=None, nullable=False)
-    status = Column(String(60), nullable=False, unique=True)
+    status = Column(String(60), nullable=False)
 
     location = relationship("Location", back_populates="resorts")
     bookings = relationship("Booking", back_populates="resort")
