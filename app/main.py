@@ -95,7 +95,7 @@ async def general_exception_handler(request: Request, exc: Exception):
     )
 
 
-# CORS
+# CORS MIDDLEWARE
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.BACKEND_CORS_ORIGINS,
@@ -116,5 +116,5 @@ def root():
             "version": settings.VERSION,
             "api": settings.API_V1_STR
         },
-        message="Welcome to Hospital Management API"
+        message="welcome to api provider"
     )
