@@ -10,8 +10,8 @@ class ResortBase(BaseModel):
     discount: float = Field(default=None)
     wifi_status: bool = None
     parking: bool = None
-    time_open: str = Field(min_length=3, max_length=120)
-    time_close: str = Field(min_length=3, max_length=120)
+    time_open: str = Field(min_length=1, max_length=5)
+    time_close: str = Field(min_length=1, max_length=5)
     status: str = Field(min_length=3, max_length=120)
 
 
