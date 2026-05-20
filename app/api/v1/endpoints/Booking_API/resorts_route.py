@@ -1,5 +1,4 @@
-from fastapi import APIRouter, HTTPException, Depends, File, UploadFile, Form
-from fastapi import status as http_status
+from fastapi import APIRouter, HTTPException, Depends, File, UploadFile, Form, status
 from sqlalchemy.orm import Session
 from typing import List, Optional
 
@@ -11,7 +10,7 @@ from app.utils.response import sanitize_error_message, ErrorCode
 resort_route = APIRouter()
 
 
-@resort_route.post("/", response_model=ResortRead)
+@resort_route.post("/", response_model=ResortRead, status_code=status.HTTP_201_CREATED)
 async def create_resort_endpoint(
     name: str = Form(...),
     phone: str = Form(...),
@@ -44,30 +43,30 @@ async def create_resort_endpoint(
         )
     except ValueError as e:
         raise HTTPException(
-            status_code=http_status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_400_BAD_REQUEST,
             detail=sanitize_error_message(str(e), "Failed to create resort"),
         )
 
 
-@resort_route.get("/", response_model=List[ResortRead])
+@resort_route.get("/", response_model=List[ResortRead], status_code=status.HTTP_200_OK)
 async def get_resort_endpoint(db: Session = Depends(get_db)):
     service = ResortServices(db)
     return service.get_all_resort()
 
 
-@resort_route.get("/{resort_id}", response_model=ResortRead)
+@resort_route.get("/{resort_id}", response_model=ResortRead, status_code=status.HTTP_200_OK)
 async def get_resort_by_id_endpoint(resort_id: int, db: Session = Depends(get_db)):
     service = ResortServices(db)
     resort = service.get_resort_by_id(resort_id)
     if not resort:
         raise HTTPException(
-            status_code=http_status.HTTP_404_NOT_FOUND,
+            status_code=status.HTTP_404_NOT_FOUND,
             detail="Resort not found",
         )
     return resort
 
 
-@resort_route.put("/{resort_id}", response_model=ResortRead)
+@resort_route.put("/{resort_id}", response_model=ResortRead, status_code=status.HTTP_200_OK)
 async def update_resort_endpoint(
     resort_id: int,
     name: Optional[str] = Form(None),
@@ -100,12 +99,12 @@ async def update_resort_endpoint(
         )
     except ValueError as e:
         raise HTTPException(
-            status_code=http_status.HTTP_404_NOT_FOUND,
+            status_code=status.HTTP_404_NOT_FOUND,
             detail="Resort not found",
         )
 
 
-@resort_route.delete("/{resort_id}", response_model=ResortRead)
+@resort_route.delete("/{resort_id}", response_model=ResortRead, status_code=status.HTTP_200_OK)
 async def delete_resort_endpoint(resort_id: int, db: Session = Depends(get_db)):
     service = ResortServices(db)
 
@@ -113,6 +112,6 @@ async def delete_resort_endpoint(resort_id: int, db: Session = Depends(get_db)):
         return service.delete_resort(resort_id)
     except ValueError as e:
         raise HTTPException(
-            status_code=http_status.HTTP_404_NOT_FOUND,
+            status_code=status.HTTP_404_NOT_FOUND,
             detail="Resort not found",
         )

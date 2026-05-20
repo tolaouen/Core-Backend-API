@@ -1,4 +1,4 @@
-from sqlalchemy import Integer, String, Column, Boolean
+from sqlalchemy import Integer, String, Column, Boolean, Text
 from sqlalchemy.orm import relationship
 from app.databases.db import Base
 
@@ -9,7 +9,7 @@ class Location(Base):
 
     location_name = Column(String(120), nullable=False)
     is_popular = Column(Boolean, default=False, nullable=False)
-    cover_image = Column(String(120), nullable=False)  
+    cover_image = Column(Text, nullable=False)  
 
 
     resorts = relationship("Resort", back_populates="location") 

@@ -8,7 +8,7 @@ from app.utils.response import sanitize_error_message, ErrorCode
 
 tour_route = APIRouter()
 
-@tour_route.post("/", response_model=TourRead)
+@tour_route.post("/", response_model=TourRead, status_code=status.HTTP_201_CREATED)
 async def create_tour_endpoint(tour_data: TourCreate, db: Session = Depends(get_db)):
 
     service = TourServices(db)
@@ -20,13 +20,13 @@ async def create_tour_endpoint(tour_data: TourCreate, db: Session = Depends(get_
             detail=sanitize_error_message(str(e), "Failed to create tour")
         )
     
-@tour_route.get("/", response_model=List[TourRead])
+@tour_route.get("/", response_model=List[TourRead], status_code=status.HTTP_200_OK)
 async def get_all_tour_endpoint(db: Session = Depends(get_db)):
     service = TourServices(db)
 
     return service.get_all_tour()
 
-@tour_route.get("/{tour_id}", response_model=TourRead)
+@tour_route.get("/{tour_id}", response_model=TourRead, status_code=status.HTTP_200_OK)
 async def get_tour_by_id_endpoint(tour_id: int, db: Session = Depends(get_db)):
     
     service = TourServices(db)
@@ -39,7 +39,7 @@ async def get_tour_by_id_endpoint(tour_id: int, db: Session = Depends(get_db)):
         )
     
 
-@tour_route.put("/{tour_id}", response_model=TourRead)
+@tour_route.put("/{tour_id}", response_model=TourRead, status_code=status.HTTP_200_OK)
 async def update_tour_endpoint(tour_id: int, tour_data: TourUpdate, db: Session = Depends(get_db)):
     service = TourServices(db)
 
@@ -51,7 +51,7 @@ async def update_tour_endpoint(tour_id: int, tour_data: TourUpdate, db: Session 
             detail="Tour not found"
         )
     
-@tour_route.delete("/{tour_id}", response_model=TourRead)
+@tour_route.delete("/{tour_id}", response_model=TourRead, status_code=status.HTTP_200_OK)
 async def delete_tour_endpoint(tour_id: int, db: Session = Depends(get_db)):
     
     service = TourServices(db)
