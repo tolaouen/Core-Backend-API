@@ -41,3 +41,14 @@ class RoomType(str, Enum):
     icu = "ICU"
     general = "General"
     private = "Private"
+
+
+class Payment_Status(str, Enum):
+    bank = "Bank Account"
+    qr = "KHQR"
+
+class Order_Status(str, Enum):
+    completed = "Completed"
+    pending = "Pending"
+    process = "Process"
+    

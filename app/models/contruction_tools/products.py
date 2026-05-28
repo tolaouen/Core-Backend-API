@@ -1,0 +1,19 @@
+from sqlalchemy import Column, String, Integer, DateTime, Text, ForeignKey, Float
+from sqlalchemy.orm import relationship
+from datetime import datetime
+from app.databases.db import Base
+
+class Product(Base):
+    __tablename__ = "products"
+
+    id = Column(Integer, primary_key=True, nullable=False)
+    category_id = Column(Integer, ForeignKey("categories.id"), nullable=True)
+
+    name = Column(String(120), nullable=False)
+    price = Column(Float, default=None, nullable=False)
+    stock = Column(Integer, default=None, nullable=False)
+    image = Column(Text, default=None, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow())
+
+    category = relationship("Categories", back_populates="products")
+    product_images = relationship("Products_image", back_populates="products")

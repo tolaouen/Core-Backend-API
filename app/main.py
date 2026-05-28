@@ -108,7 +108,7 @@ app.add_middleware(
 app.include_router(api_route, prefix=settings.API_V1_STR)
 
 
-@app.get("/", tags=["Health"])
+@app.get("/", tags=["API System Controller"])
 def root():
     return success_response(
         data={
