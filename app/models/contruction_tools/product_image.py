@@ -9,5 +9,5 @@ class ProductImage(Base):
 
     image_url = Column(String(120), default=None, nullable=False)
 
-    product = relationship("Products", back_populates="product_image")
+    product = relationship("Products", back_populates="product_images")
     

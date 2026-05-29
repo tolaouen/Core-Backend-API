@@ -9,8 +9,9 @@ class OrderItem(Base):
     order_id = Column(Integer, ForeignKey("orders.id"), nullable=True)
     product_id = Column(Integer, ForeignKey("products.id"), nullable=True)
 
-    qty = Column(Integer, default=None, nullable=False)
-    unit_price = Column(Float, default=None, nullable=False)
-    subtotal = Column(Float, default=None, nullable=False)
+    qty = Column(Integer, nullable=False)
+    unit_price = Column(Float, nullable=False)
+    subtotal = Column(Float, nullable=False)
 
     order = relationship("Order", back_populates="order_items")
+    product = relationship("Product", back_populates="order_items")

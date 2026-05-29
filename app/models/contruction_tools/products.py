@@ -16,4 +16,4 @@ class Product(Base):
     created_at = Column(DateTime, default=datetime.utcnow())
 
     category = relationship("Categories", back_populates="products")
-    product_images = relationship("Products_image", back_populates="products")
+    product_images = relationship("Products_image", back_populates="product")

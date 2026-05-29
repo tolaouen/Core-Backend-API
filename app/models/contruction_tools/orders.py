@@ -15,5 +15,7 @@ class Order(Base):
     total_amount = Column(Float, nullable=False, default=None)
     payment_method = Column(String(120), default=None, nullable=False)
     address = Column(String(120), default=None, nullable=False)
-
-    payment = relationship("Payment", back_populates="orders")
+    
+    payment = relationship("Payment", back_populates="order")
+    user = relationship("User", back_populates="orders")
+    order_items = relationship("OrderItem", back_populates="order")

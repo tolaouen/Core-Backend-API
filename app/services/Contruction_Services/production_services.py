@@ -4,8 +4,6 @@ from typing import List, Optional
 from fastapi import UploadFile
 from sqlalchemy.orm import Session
 from app.models.contruction_tools.products import Product
-from app.models.contruction_tools.categories import Categories
-from app.models.contruction_tools.product_image import ProductImage
 from app.schemas.contruction_tools.products import ProductBase, ProductCreate, ProductResponse, ProductUpdate, ProductWithRelationsResponse
 
 
