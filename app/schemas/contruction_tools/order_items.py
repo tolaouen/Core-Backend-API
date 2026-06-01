@@ -29,8 +29,10 @@ class OrderItemResponse(OrderItemBase):
 
 # --- Response with relations ---
 class OrderItemWithRelationsResponse(OrderItemResponse):
-    order: Optional["OrderResponse"] = None
-    product: Optional["ProductResponse"] = None
+    order: Optional[dict] = None
+    product: Optional[dict] = None
 
     class Config:
         from_attributes = True
+
+OrderItemWithRelationsResponse.model_rebuild()

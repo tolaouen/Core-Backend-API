@@ -1,12 +1,15 @@
+from typing import Optional
+
 from sqlalchemy import or_
-from app.models.admins.users import User
 from sqlalchemy.orm import Session
+
+from app.models.admins.users import User
 
 class UserSearchService:
     def __init__(self, db: Session):
         self.db = db
 
-    def search_users(self, query: str | None):
+    def search_users(self, query: Optional[str]):
         # normalize input
         if query:
             query = query.strip()

@@ -24,6 +24,8 @@ class CategoryServices:
         self.db.commit()
         self.db.refresh(new_category)
 
+        return new_category
+
     def update_category(self, category_data: CategoryUpdate, category_id: int) -> Optional[Categories]:
 
         db_category = self.get_category_by_id(category_id)
@@ -32,7 +34,7 @@ class CategoryServices:
             raise ValueError("Category not found.")
         
         if category_data.name is not None:
-            db_category.name = category_data.construct
+            db_category.name = category_data.name
 
         if category_data.description is not None:
             db_category.description = category_data.description

@@ -11,4 +11,4 @@ class Categories(Base):
     description = Column(String(120), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow())
 
-    product = relationship("Product", back_populates="categories")
+    products = relationship("Product", back_populates="category")

@@ -33,7 +33,7 @@ class ProductImageServices:
              raise ValueError("Product Image not found.")
     
         if product_data.product_id is not None:
-            db_product_image.product_id = db_product_image.product_id
+            db_product_image.product_id = product_data.product_id
 
         if product_data.image_url is not None:
             db_product_image.image_url = product_data.image_url
