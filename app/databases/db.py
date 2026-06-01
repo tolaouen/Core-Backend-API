@@ -1,4 +1,5 @@
 import re
+from typing import Optional
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine.url import make_url
@@ -42,7 +43,7 @@ def ensure_database_exists() -> None:
         admin_engine.dispose()
 
 
-def ensure_default_roles(_db: Session | None = None) -> None:
+def ensure_default_roles(_db: Optional[Session] = None) -> None:
     """Ensure baseline roles exist (registration defaults to role_id=1; RBAC uses role name admin).
 
     Uses a dedicated committed transaction on ``engine`` so rows are visible to every
@@ -106,6 +107,10 @@ def ensure_schema_compatibility() -> None:
         resorts_table = conn.execute(text("SELECT to_regclass('public.resorts')")).scalar()
         if resorts_table is not None:
             conn.execute(text("ALTER TABLE resorts DROP CONSTRAINT IF EXISTS resorts_status_key"))
+
+        product_image_table = conn.execute(text("SELECT to_regclass('public.product_image')")).scalar()
+        if product_image_table is not None:
+            conn.execute(text("ALTER TABLE product_image ALTER COLUMN image_url TYPE TEXT"))
 
 
 def get_db():

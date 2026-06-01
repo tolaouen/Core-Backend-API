@@ -1,0 +1,85 @@
+from typing import List, Optional
+from fastapi import APIRouter, status, Depends, HTTPException, File, UploadFile, Form
+from sqlalchemy.orm import Session
+
+from app.databases.db import get_db
+from app.schemas.contruction_tools.products import ProductBase, ProductCreate, ProductUpdate, ProductWithRelationsResponse
+from app.services.Contruction_Services.product_services import ProductServices
+from app.utils.response import sanitize_error_message, ErrorCode
+
+
+product_route = APIRouter()
+@product_route.post("/", response_model=ProductWithRelationsResponse)
+async def create_product_endpoint(
+    name: str = Form(...),
+    price: float = Form(...),
+    stock: int = Form(...),
+    category_id: int = Form(...),
+    image: Optional[UploadFile] = File(None),
+    db: Session = Depends(get_db)
+):
+    service = ProductServices(db)
+    try:
+        return service.create_product(
+            name=name,
+            price=price,
+            stock=stock,
+            category_id=category_id,
+            image=image
+        )
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=sanitize_error_message(str(e), "Failed to create product")
+        )
+
+@product_route.get("/", response_model=List[ProductWithRelationsResponse])
+async def get_products_endpoint(db: Session = Depends(get_db)):
+    service = ProductServices(db)
+    return service.get_all_product()
+
+@product_route.get("/{product_id}", response_model=ProductWithRelationsResponse)
+async def get_product_endpoint(product_id: int, db: Session = Depends(get_db)):
+    service = ProductServices(db)
+    product = service.get_product_by_id(product_id)
+    if not product:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=sanitize_error_message("Product not found", "Failed to retrieve product")
+        )
+    return product
+
+@product_route.put("/{product_id}", response_model=ProductWithRelationsResponse)
+async def update_product_endpoint(
+    product_id: int,
+    name: Optional[str] = Form(None),
+    price: Optional[float] = Form(None),
+    stock: Optional[int] = Form(None),
+    image: Optional[UploadFile] = File(None),
+    db: Session = Depends(get_db)
+):
+    service = ProductServices(db)
+    try:
+        return service.update_product(
+            product_id=product_id,
+            name=name,
+            price=price,
+            stock=stock,
+            image=image
+        )
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=sanitize_error_message(str(e), "Failed to update product")
+        )   
+@product_route.delete("/{product_id}", response_model=ProductWithRelationsResponse)
+async def delete_product_endpoint(product_id: int, db: Session = Depends(get_db)):
+    service = ProductServices(db)
+    try:
+        return service.delete_product(product_id)
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=sanitize_error_message(str(e), "Failed to delete product")
+        )
+

@@ -29,4 +29,4 @@ class User(Base):
     role = relationship("Role", back_populates="users")
     doctor = relationship("Doctor", back_populates="user", uselist=False)
     patient = relationship("Patient", back_populates="user", uselist=False)
-    payment = relationship("Order", back_populates="users")
+    orders = relationship("Order", back_populates="user")

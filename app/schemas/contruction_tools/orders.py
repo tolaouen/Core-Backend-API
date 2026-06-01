@@ -33,7 +33,9 @@ class OrderResponse(OrderBase):
 
 # --- Response with relations ---
 class OrderWithRelationsResponse(OrderResponse):
-    payment: Optional["PaymentResponse"] = None
+    payment: Optional[dict] = None
 
     class Config:
         from_attributes = True
+
+OrderWithRelationsResponse.model_rebuild()
