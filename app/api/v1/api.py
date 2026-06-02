@@ -24,6 +24,7 @@ from app.api.v1.endpoints.Contruction import orders
 from app.api.v1.endpoints.Contruction import payments
 from app.api.v1.endpoints.Contruction import product_image
 from app.api.v1.endpoints.Contruction import products
+from app.api.v1.endpoints.Contruction import product_search
 
 
 
@@ -56,4 +57,5 @@ api_route.include_router(order_item.order_item_route, prefix="/order-item", tags
 api_route.include_router(orders.order_route, prefix="/order", tags=["order"])
 api_route.include_router(payments.payment_route, prefix="/payment", tags=["payment"])
 api_route.include_router(product_image.product_image_route, prefix="/product-image", tags=["product-image"])
-api_route.include_router(products.product_route, prefix="/product", tags=["product"])   
+api_route.include_router(products.product_route, prefix="/product", tags=["product"]) 
+api_route.include_router(product_search.product_search_route, prefix="/product/search", tags=["product"])  

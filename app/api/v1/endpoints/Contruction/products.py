@@ -71,7 +71,32 @@ async def update_product_endpoint(
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=sanitize_error_message(str(e), "Failed to update product")
-        )   
+        ) 
+
+@product_route.patch("/{product_id}", response_model=ProductWithRelationsResponse)
+async def patch_product_endpoint(
+    product_id: int,
+    name: Optional[str] = Form(None),
+    price: Optional[float] = Form(None),
+    stock: Optional[int] = Form(None),
+    image: Optional[UploadFile] = File(None),
+    db: Session = Depends(get_db)
+):
+    service = ProductServices(db)
+    try:
+        return service.update_product(
+            product_id=product_id,
+            name=name,
+            price=price,
+            stock=stock,
+            image=image
+        )
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=sanitize_error_message(str(e), "Failed to update product")
+        ) 
+
 @product_route.delete("/{product_id}", response_model=ProductWithRelationsResponse)
 async def delete_product_endpoint(product_id: int, db: Session = Depends(get_db)):
     service = ProductServices(db)
