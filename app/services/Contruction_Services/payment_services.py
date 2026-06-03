@@ -16,9 +16,24 @@ class PaymentServices:
 
     def create_payment(self, payment_data: PaymentCreate) -> Optional[Payment]:
         
+        # Validate Payment
         exist_order = self.db.query(Order).filter(Order.id == payment_data.order_id).first()
         if not exist_order:
             raise ValueError(f"Payment order not found.")
+
+        existing_payment = (
+            self.db.query(Payment)
+            .filter(Payment.order_id == payment_data.order_id)
+            .first()
+        )
+        if existing_payment:
+            raise ValueError(f"Order {payment_data.order_id} has already been paid.")
+
+        if payment_data.amount != exist_order.total_amount:
+            raise ValueError(
+                f"Payment amount {payment_data.amount} does not match "
+                f"order total {exist_order.total_amount}."
+            )
         
         new_payment = Payment(
             order_id = payment_data.order_id,
@@ -41,8 +56,11 @@ class PaymentServices:
             raise ValueError("Payment not found.")
         
         if payment_data.order_id is not None:
+            exist_order = self.db.query(Order).filter(Order.id == payment_data.order_id).first()
+            if not exist_order:
+                raise ValueError(f"Order {payment_data.order_id} not found.")
             db_payment.order_id = payment_data.order_id
-
+            
         if payment_data.amount is not None:
             db_payment.amount = payment_data.amount
 
@@ -50,7 +68,7 @@ class PaymentServices:
             db_payment.payment_method = payment_data.payment_method
 
         if payment_data.payment_status is not None:
-            db_payment.payment_method = payment_data.payment_method
+            db_payment.payment_status = payment_data.payment_status
 
         self.db.commit()
         self.db.refresh(db_payment)
@@ -64,5 +82,5 @@ class PaymentServices:
             raise ValueError("Payment not found.")
         
         self.db.delete(db_payment)
-        self.commit()
+        self.db.commit()
         return db_payment

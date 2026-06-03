@@ -9,8 +9,10 @@ class Product(Base):
     id = Column(Integer, primary_key=True, nullable=False)
     category_id = Column(Integer, ForeignKey("categories.id"), nullable=True)
 
+    code = Column(String(60), nullable=False)
     name = Column(String(120), nullable=False)
     price = Column(Float, default=None, nullable=False)
+    description = Column(String(120), nullable=False)
     stock = Column(Integer, default=None, nullable=False)
     image = Column(Text, default=None, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow())

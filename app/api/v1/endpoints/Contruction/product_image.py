@@ -34,7 +34,7 @@ async def get_product_image_endpoint(product_image_id: int, db: Session = Depend
         )
     return product_image
 
-@product_image_route.put("/{product_image_id}", response_model=ProductImageResponse)
+@product_image_route.patch("/{product_image_id}", response_model=ProductImageResponse)
 async def update_product_image_endpoint(product_image_id: int, product_image_data: ProductImageUpdate, db: Session = Depends(get_db)):
     service = ProductImageServices(db)
     try:

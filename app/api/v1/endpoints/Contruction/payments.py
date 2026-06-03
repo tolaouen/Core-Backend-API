@@ -35,7 +35,7 @@ async def get_payment_endpoint(payment_id: int, db: Session = Depends(get_db)):
         )
     return payment
 
-@payment_route.put("/{payment_id}", response_model=PaymentResponse)
+@payment_route.patch("/{payment_id}", response_model=PaymentResponse)
 async def update_payment_endpoint(payment_id: int, payment_data: PaymentUpdate, db: Session = Depends(get_db)):
     service = PaymentServices(db)
     try:
