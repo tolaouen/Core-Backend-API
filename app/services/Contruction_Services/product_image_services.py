@@ -15,10 +15,23 @@ class ProductImageServices:
 
     def create_product_image(self, product_data: ProductImageCreate) -> Optional[ProductImage]:
 
+        duplicate = (
+            self.db.query(ProductImage)
+            .filter(
+                ProductImage.product_id == product_data.product_id,
+                ProductImage.image_url == product_data.image_url,
+            )
+            .first()
+        )
+        if duplicate:
+            raise ValueError("This image URL already exists for the product.")
+
         new_product_image = ProductImage(
             product_id = product_data.product_id,
             image_url = product_data.image_url
         )
+
+
 
         self.db.add(new_product_image)
         self.db.commit()

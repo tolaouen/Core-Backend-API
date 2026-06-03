@@ -35,7 +35,7 @@ async def get_order_item_endpoint(item_id: int, db: Session = Depends(get_db)):
         )
     return item
 
-@order_item_route.put("/{item_id}", response_model=OrderItemResponse)
+@order_item_route.patch("/{item_id}", response_model=OrderItemResponse)
 async def update_order_item_endpoint(item_id: int, item_data: OrderItemUpdate, db: Session = Depends(get_db)):
     service = OrderItemServices(db)
     try:

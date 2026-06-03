@@ -13,6 +13,8 @@ product_route = APIRouter()
 async def create_product_endpoint(
     name: str = Form(...),
     price: float = Form(...),
+    code: str = Form(...),
+    description: str = Form(...),
     stock: int = Form(...),
     category_id: int = Form(...),
     image: Optional[UploadFile] = File(None),
@@ -20,8 +22,10 @@ async def create_product_endpoint(
 ):
     service = ProductServices(db)
     try:
-        return service.create_product(
+        return await service.create_product(
             name=name,
+            code=code,
+            description=description,
             price=price,
             stock=stock,
             category_id=category_id,
@@ -53,18 +57,24 @@ async def get_product_endpoint(product_id: int, db: Session = Depends(get_db)):
 async def update_product_endpoint(
     product_id: int,
     name: Optional[str] = Form(None),
+    code: Optional[str] = Form(None),
+    description: Optional[str] = Form(None),
     price: Optional[float] = Form(None),
     stock: Optional[int] = Form(None),
+    category_id: Optional[int] = Form(None),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
 ):
     service = ProductServices(db)
     try:
-        return service.update_product(
+        return await service.update_product(
             product_id=product_id,
             name=name,
+            code=code,
+            description=description,
             price=price,
             stock=stock,
+            category_id=category_id,
             image=image
         )
     except ValueError as e:
@@ -77,18 +87,24 @@ async def update_product_endpoint(
 async def patch_product_endpoint(
     product_id: int,
     name: Optional[str] = Form(None),
+    code: Optional[str] = Form(None),
+    description: Optional[str] = Form(None),
     price: Optional[float] = Form(None),
     stock: Optional[int] = Form(None),
+    category_id: Optional[int] = Form(None),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
 ):
     service = ProductServices(db)
     try:
-        return service.update_product(
+        return await service.update_product(
             product_id=product_id,
             name=name,
+            code=code,
+            description=description,
             price=price,
             stock=stock,
+            category_id=category_id,
             image=image
         )
     except ValueError as e:

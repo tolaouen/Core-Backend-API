@@ -19,6 +19,7 @@ class ProductSearchService:
             .filter(
                 or_(
                     Product.name.ilike(f"%{query}%"),
+                    Product.code.cast(String).ilike(f"%{query}%"),
                     Product.stock.cast(String).ilike(f"%{query}%"),
                 )
             )

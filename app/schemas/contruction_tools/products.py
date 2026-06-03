@@ -7,18 +7,22 @@ from app.schemas.contruction_tools.product_image import ProductImageResponse
 
 # --- Base ---
 class ProductBase(BaseModel):
+    code: str = Field(..., max_length=60)
     name: str = Field(..., max_length=120)
     price: float = Field(..., gt=0)
     stock: int = Field(..., ge=0)
     image: str
+    description: str = Field(..., max_length=120)
     category_id: Optional[int] = None
 
 class ProductCreate(ProductBase):
     pass
 
 class ProductUpdate(BaseModel):
+    code: Optional[str] = Field(None, max_length=60)
     name: Optional[str] = Field(None, max_length=120)
     price: Optional[float] = Field(None, gt=0)
+    description: Optional[str] = Field(None, max_length=120)
     stock: Optional[int] = Field(None, ge=0)
     image: Optional[str] = None
     category_id: Optional[int] = None

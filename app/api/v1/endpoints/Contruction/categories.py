@@ -34,11 +34,11 @@ async def get_category_endpoint(category_id: int, db: Session = Depends(get_db))
         )
     return category 
 
-@category_route.put("/{category_id}", response_model=CategoryResponse)
+@category_route.patch("/{category_id}", response_model=CategoryResponse)
 async def update_category_endpoint(category_id: int, category_data: CategoryUpdate, db: Session = Depends(get_db)):
     service = CategoryServices(db)
     try:
-        return service.update_category(category_data, category_id)
+        return service.update_category(category_id, category_data)
     except ValueError as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
