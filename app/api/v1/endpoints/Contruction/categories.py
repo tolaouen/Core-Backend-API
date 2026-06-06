@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List
 from app.databases.db import get_db
-from app.schemas.contruction_tools.categories import CategoryCreate, CategoryResponse, CategoryUpdate
+from app.schemas.contruction_tools.categories import CategoryCreate, CategoryResponse, CategoryUpdate, CategoryWithRelationsResponse
 from app.services.Contruction_Services.categories_services import CategoryServices
 from app.utils.response import sanitize_error_message, ErrorCode
 
@@ -23,7 +23,7 @@ async def get_categories_endpoint(db: Session = Depends(get_db)):
     service = CategoryServices(db)
     return service.get_all_category()   
 
-@category_route.get("/{category_id}", response_model=CategoryResponse)
+@category_route.get("/{category_id}", response_model=CategoryWithRelationsResponse)
 async def get_category_endpoint(category_id: int, db: Session = Depends(get_db)):
     service = CategoryServices(db)
     category = service.get_category_by_id(category_id)
@@ -32,7 +32,7 @@ async def get_category_endpoint(category_id: int, db: Session = Depends(get_db))
             status_code=status.HTTP_404_NOT_FOUND,
             detail=sanitize_error_message("Category not found", "Failed to retrieve category")
         )
-    return category 
+    return service.serialize_category_with_products(category)
 
 @category_route.patch("/{category_id}", response_model=CategoryResponse)
 async def update_category_endpoint(category_id: int, category_data: CategoryUpdate, db: Session = Depends(get_db)):

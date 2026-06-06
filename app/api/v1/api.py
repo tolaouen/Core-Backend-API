@@ -50,7 +50,7 @@ api_route.include_router(roles_route.role_route, prefix="/role", tags=["role"])
 # api_route.include_router(bookings_route.booking_route, prefix="/booking", tags=["booking"])
 # api_route.include_router(locations_route.location_route, prefix="/location", tags=["location"])
 
-# Contruction api endpoint
+# Construction api endpoint
 
 api_route.include_router(categories.category_route, prefix="/category", tags=["category"])
 api_route.include_router(order_item.order_item_route, prefix="/order-item", tags=["order-item"])

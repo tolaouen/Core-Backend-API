@@ -25,7 +25,7 @@ class CategoryResponse(CategoryBase):
 
 # --- Response with relations ---
 class CategoryWithRelationsResponse(CategoryResponse):
-    product: Optional[list[dict]] = []
+    products: Optional[list[dict]] = []
 
     class Config:
         from_attributes = True
