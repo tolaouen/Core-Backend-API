@@ -1,5 +1,5 @@
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from typing import List, Optional
 from app.models.contruction_tools.categories import Categories
 from app.schemas.contruction_tools.categories import CategoryCreate, CategoryUpdate
@@ -13,7 +13,34 @@ class CategoryServices:
         return self.db.query(Categories).all()
 
     def get_category_by_id(self, category_id: int) -> Optional[Categories]:
-        return self.db.query(Categories).filter(Categories.id == category_id).first()
+        return (
+            self.db.query(Categories)
+            .options(joinedload(Categories.products))
+            .filter(Categories.id == category_id)
+            .first()
+        )
+
+    def serialize_category_with_products(self, category: Categories) -> dict:
+        return {
+            "id": category.id,
+            "name": category.name,
+            "description": category.description,
+            "created_at": category.created_at,
+            "products": [
+                {
+                    "id": product.id,
+                    "code": product.code,
+                    "name": product.name,
+                    "price": product.price,
+                    "description": product.description,
+                    "stock": product.stock,
+                    "image": product.image,
+                    "category_id": product.category_id,
+                    "created_at": product.created_at,
+                }
+                for product in category.products
+            ],
+        }
 
     def _check_duplicate_name(self, name: str, exclude_id: Optional[int] = None):
         """Raise ValueError if category name already exists."""
