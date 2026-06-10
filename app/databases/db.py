@@ -1,12 +1,15 @@
+import logging
 import re
 from typing import Optional
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine.url import make_url
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
 from app.core.config import settings
 
+logger = logging.getLogger(__name__)
 
 engine = create_engine(settings.DATABASE_URL)
 SessionLocal = sessionmaker(autoflush=False, autocommit=False, bind=engine)
@@ -30,6 +33,15 @@ def ensure_database_exists() -> None:
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", target_db):
         raise RuntimeError(f"Unsupported database name: {target_db!r}")
 
+    # Avoid admin DB creation on managed/remote providers that do not expose the
+    # default `postgres` database. This is intended for local/dev setups only.
+    if db_url.host not in {"localhost", "127.0.0.1", "db"}:
+        logger.info(
+            "Skipping database creation for remote host %s; assuming target DB already exists.",
+            db_url.host,
+        )
+        return
+
     admin_engine = create_engine(db_url.set(database="postgres"), isolation_level="AUTOCOMMIT")
     try:
         with admin_engine.connect() as conn:
@@ -39,6 +51,12 @@ def ensure_database_exists() -> None:
             ).scalar()
             if not exists:
                 conn.execute(text(f'CREATE DATABASE "{target_db}"'))
+    except OperationalError as exc:
+        logger.warning(
+            "Could not create database %s using admin connection: %s",
+            target_db,
+            exc,
+        )
     finally:
         admin_engine.dispose()
 
