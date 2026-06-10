@@ -41,11 +41,6 @@ class Settings(BaseSettings):
     @classmethod
     def assemble_database_url(cls, values):
         if values.DATABASE_URL:
-            values.DATABASE_URL = values.DATABASE_URL.strip()
-            if values.DATABASE_URL.startswith("postgres://"):
-                values.DATABASE_URL = (
-                    "postgresql://" + values.DATABASE_URL[len("postgres://"):]
-                )
             return values
 
         password = quote_plus(values.POSTGRES_PASSWORD)
