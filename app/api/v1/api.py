@@ -25,6 +25,7 @@ from app.api.v1.endpoints.Contruction import payments
 from app.api.v1.endpoints.Contruction import product_image
 from app.api.v1.endpoints.Contruction import products
 from app.api.v1.endpoints.Contruction import product_search
+from app.api.v1.endpoints.Contruction import banners
 
 
 
@@ -59,3 +60,4 @@ api_route.include_router(payments.payment_route, prefix="/payment", tags=["payme
 api_route.include_router(product_image.product_image_route, prefix="/product-image", tags=["product-image"])
 api_route.include_router(products.product_route, prefix="/product", tags=["product"]) 
 api_route.include_router(product_search.product_search_route, prefix="/product/search", tags=["product"])  
+api_route.include_router(banners.banner_route, prefix="/banner", tags=["banner"])  
