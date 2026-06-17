@@ -46,6 +46,10 @@ class ProductServices:
         if exist_code:
             raise ValueError(f"Product with code '{code}' already exists.")
 
+        duplicate_name = self.db.query(Product).filter(Product.name == name).first()
+        if duplicate_name:
+            raise ValueError(f"Name of product is already exists.")
+
         image_str = ""
         if image is not None:
             image_str = await self._read_image_as_base64(image)   
