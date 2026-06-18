@@ -27,6 +27,4 @@ class User(Base):
     # Relationships
 
     role = relationship("Role", back_populates="users")
-    doctor = relationship("Doctor", back_populates="user", uselist=False)
-    patient = relationship("Patient", back_populates="user", uselist=False)
     orders = relationship("Order", back_populates="user")
