@@ -5,7 +5,7 @@ from urllib.parse import quote_plus, parse_qsl, urlsplit, urlunsplit
 
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "API Provider"
+    PROJECT_NAME: str = "api development"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
 
@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     DATABASE_URL: Optional[str] = Field(default=None, env="DATABASE_URL")
 
     DEBUG: bool = Field(default=False, env="DEBUG")
-    ENVIRONMENT: str = Field(default="development", env="ENVIRONMENT")
+    ENVIRONMENT: str = Field(default=None, env="ENVIRONMENT")
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod                                     

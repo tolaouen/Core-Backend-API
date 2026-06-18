@@ -1,8 +1,3 @@
-# Hospital Management API
-
-This repository contains a FastAPI‑based backend for a hospital management system. The service provides CRUD operations for users, roles, doctors, patients, appointments, departments, relations and symptoms and implements JWT authentication.
-
----
 
 ## Design Overview
 
@@ -13,16 +8,6 @@ This repository contains a FastAPI‑based backend for a hospital management sys
 - **Services:** Business logic resides in `app/services/*_services.py` classes.
 - **API structure:** Routers under `app/api/v1/endpoints`, included via `app/api/v1/api.py`.
 ## Key Endpoints
-
-| Path                    | Method              | Description                     |
-| ----------------------- | ------------------- | ------------------------------- |
-| `/api/v1/auth/register` | POST                | Create user and return token    |
-| `/api/v1/auth/login`    | POST                | Form‑based login, returns token |
-| `/api/v1/auth/me`       | GET                 | Get current user profile        |
-| `/api/v1/role/`         | GET                 | List roles                      |
-| `/api/v1/role/{id}`     | GET/PUT/DELETE/POST | Role CRUD                       |
-
-| _similar for_ `user`, `doctor`, `patient`, `department`, `appointment`, `relation`, `symptom`
 
 ## Data Models
 

@@ -94,13 +94,19 @@ async def general_exception_handler(request: Request, exc: Exception):
         content=response_data
     )
 
+# Development (More permissive)
+if settings.ENVIRONMENT == "development":
+    allow_methods = ["*"]
+else:  # Production (Restricted)
+    allow_methods=["GET", "POST", "PUT", "PATCH"]
+
 
 # CORS MIDDLEWARE
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.BACKEND_CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=allow_methods,
     allow_headers=["*"],
 )
 

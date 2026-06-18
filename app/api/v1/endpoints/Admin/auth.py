@@ -31,7 +31,11 @@ async def register(user_data: UserCreate, db: Session = Depends(get_db)):
     # Registration should always create a regular user (role_id defaults to 1 inside the service).
     user = service.create_user(user=user_data, allow_custom_role=False)
     access_token = create_access_token(data={"sub": str(user.id)})
-    return {"access_token": access_token, "token_type": "bearer"}
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "message": f"Welcome {user.first_name or user.last_name} to our application"
+    }
 
 # Login
 
@@ -73,7 +77,11 @@ async def login(
         )
 
     access_token = create_access_token(data={"sub": str(user.id)})
-    return {"access_token": access_token, "token_type": "bearer"}
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "message": f"Welcome back {user.first_name or user.last_name}!"
+    }
 
 # Me
 
