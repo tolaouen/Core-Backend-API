@@ -134,7 +134,72 @@ def ensure_schema_compatibility() -> None:
             )
         product_image_table = conn.execute(text("SELECT to_regclass('public.product_image')")).scalar()
         if product_image_table is not None:
-            conn.execute(text("ALTER TABLE product_image ALTER COLUMN image_url TYPE TEXT"))
+            image_url_column = conn.execute(
+                text(
+                    """
+                    SELECT 1
+                    FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'product_image'
+                      AND column_name = 'image_url'
+                    """
+                )
+            ).scalar()
+            if image_url_column is not None:
+                conn.execute(
+                    text(
+                        """
+                        ALTER TABLE product_image
+                        RENAME COLUMN image_url TO sub_image
+                        """
+                    )
+                )
+
+            sub_image_column = conn.execute(
+                text(
+                    """
+                    SELECT udt_name, is_nullable
+                    FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'product_image'
+                      AND column_name = 'sub_image'
+                    """
+                )
+            ).first()
+
+            if sub_image_column is not None and sub_image_column.udt_name != "_text":
+                conn.execute(
+                    text(
+                        """
+                        ALTER TABLE product_image
+                        ALTER COLUMN sub_image TYPE TEXT[]
+                        USING CASE
+                            WHEN sub_image IS NULL THEN '{}'::TEXT[]
+                            ELSE ARRAY[sub_image::TEXT]
+                        END
+                        """
+                    )
+                )
+
+            if sub_image_column is not None:
+                conn.execute(text("UPDATE product_image SET sub_image = '{}' WHERE sub_image IS NULL"))
+                conn.execute(
+                    text(
+                        """
+                        ALTER TABLE product_image
+                        ALTER COLUMN sub_image SET DEFAULT '{}'::TEXT[]
+                        """
+                    )
+                )
+                if sub_image_column.is_nullable == "YES":
+                    conn.execute(
+                        text(
+                            """
+                            ALTER TABLE product_image
+                            ALTER COLUMN sub_image SET NOT NULL
+                            """
+                        )
+                    )
 
 
 def get_db():
