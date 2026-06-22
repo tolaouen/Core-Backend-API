@@ -70,15 +70,6 @@ class ProductServices:
 
         try:
             self.db.add(new_product)
-            self.db.flush()
-
-            if image is not None:
-                product_image = ProductImage(
-                    product_id=new_product.id,
-                    image_url=image_str,
-                )
-                self.db.add(product_image)
-
             self.db.commit()
             self.db.refresh(new_product)
 
@@ -123,9 +114,8 @@ class ProductServices:
                 raise ValueError(f"Product with code '{code}' already exists.")
 
         if image is not None:
-            image_str = await self._read_image_as_base64(image)  
+            image_str = await self._read_image_as_base64(image)
             db_product.image = image_str
-            self.db.add(ProductImage(product_id=db_product.id, image_url=image_str))
 
         product_fields = {
             "code": code,
@@ -178,7 +168,7 @@ class ProductServices:
                 "created_at": category.created_at,
             } if category else None,
             "product_images": [
-                {"id": img.id, "product_id": img.product_id, "image_url": img.image_url}
+                {"id": img.id, "product_id": img.product_id, "sub_image": img.sub_image}
                 for img in product_images
             ],
         }

@@ -1,16 +1,16 @@
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field
 from typing import Optional
 
 class ProductImageBase(BaseModel):
     product_id: Optional[int] = None
-    image_url: str = Field(...)
+    sub_image: list[str] = Field(..., min_length=1)
 
 class ProductImageCreate(ProductImageBase):
     pass
 
 class ProductImageUpdate(BaseModel):
     product_id: Optional[int] = None
-    image_url: Optional[str] = Field(None)
+    sub_image: Optional[list[str]] = Field(None, min_length=1)
 
 
 # --- Response ---
