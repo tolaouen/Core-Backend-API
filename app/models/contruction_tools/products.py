@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Integer, DateTime, Text, ForeignKey, Float
+from sqlalchemy import Column, String, Integer, DateTime, Text, ForeignKey, Float, Boolean
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from app.databases.db import Base
@@ -16,6 +16,8 @@ class Product(Base):
     stock = Column(Integer, default=None, nullable=False)
     image = Column(Text, default=None, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow())
+    is_popular = Column(Boolean, default=False)
+    is_rating = Column(Float, default=None, nullable=False)
 
     category = relationship("Categories", back_populates="products")
     order_items = relationship("OrderItem", back_populates="product")

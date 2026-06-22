@@ -13,9 +13,11 @@ product_route = APIRouter()
 async def create_product_endpoint(
     name: str = Form(...),
     price: float = Form(...),
+    is_rating: float = Form(...),
     code: str = Form(...),
     description: str = Form(...),
     stock: int = Form(...),
+    is_popular: int = Form(...),
     category_id: int = Form(...),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
@@ -27,7 +29,9 @@ async def create_product_endpoint(
             code=code,
             description=description,
             price=price,
+            is_rating=is_rating,
             stock=stock,
+            is_popular=is_popular,
             category_id=category_id,
             image=image
         )
@@ -60,6 +64,8 @@ async def update_product_endpoint(
     code: Optional[str] = Form(None),
     description: Optional[str] = Form(None),
     price: Optional[float] = Form(None),
+    is_rating: Optional[float] = Form(None),
+    is_popular: Optional[bool] = Form(False),
     stock: Optional[int] = Form(None),
     category_id: Optional[int] = Form(None),
     image: Optional[UploadFile] = File(None),
@@ -73,6 +79,8 @@ async def update_product_endpoint(
             code=code,
             description=description,
             price=price,
+            is_rating=is_rating,
+            is_popular=is_popular,
             stock=stock,
             category_id=category_id,
             image=image
@@ -90,7 +98,9 @@ async def patch_product_endpoint(
     code: Optional[str] = Form(None),
     description: Optional[str] = Form(None),
     price: Optional[float] = Form(None),
+    is_rating: Optional[float] = Form(None),
     stock: Optional[int] = Form(None),
+    is_popular: Optional[bool] = Form(False),
     category_id: Optional[int] = Form(None),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
@@ -103,6 +113,8 @@ async def patch_product_endpoint(
             code=code,
             description=description,
             price=price,
+            is_rating=is_rating,
+            is_popular=is_popular,
             stock=stock,
             category_id=category_id,
             image=image

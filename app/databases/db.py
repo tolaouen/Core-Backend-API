@@ -121,23 +121,17 @@ def ensure_schema_compatibility() -> None:
                 """
             )
         )
-
-        resorts_table = conn.execute(text("SELECT to_regclass('public.resorts')")).scalar()
-        if resorts_table is not None:
-            conn.execute(text("ALTER TABLE resorts DROP CONSTRAINT IF EXISTS resorts_status_key"))
-
         products_table = conn.execute(text("SELECT to_regclass('public.products')")).scalar()
         if products_table is not None:
             conn.execute(
                 text(
                     """
                     ALTER TABLE products
-                    ADD COLUMN IF NOT EXISTS code VARCHAR(60) NOT NULL DEFAULT '',
-                    ADD COLUMN IF NOT EXISTS description VARCHAR(120) NOT NULL DEFAULT ''
+                    ADD COLUMN IF NOT EXISTS is_rating FLOAT NOT NULL DEFAULT 0.0,
+                    ADD COLUMN IF NOT EXISTS is_popular BOOLEAN NOT NULL DEFAULT false
                     """
                 )
             )
-
         product_image_table = conn.execute(text("SELECT to_regclass('public.product_image')")).scalar()
         if product_image_table is not None:
             conn.execute(text("ALTER TABLE product_image ALTER COLUMN image_url TYPE TEXT"))
