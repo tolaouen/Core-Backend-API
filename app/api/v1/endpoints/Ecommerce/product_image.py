@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List
 from app.databases.db import get_db
-from app.schemas.contruction_tools.product_image import ProductImageCreate, ProductImageUpdate, ProductImageResponse
-from app.services.Contruction_Services.product_image_services import ProductImageServices   
+from app.schemas.Ecommerce.product_image import ProductImageCreate, ProductImageUpdate, ProductImageResponse
+from app.services.Ecommerce.product_image_services import ProductImageServices   
 from app.utils.response import sanitize_error_message, ErrorCode
 
 product_image_route = APIRouter()

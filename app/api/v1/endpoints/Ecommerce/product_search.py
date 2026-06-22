@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
 from app.databases.db import get_db
-from app.schemas.contruction_tools.products import ProductResponse
-from app.services.Contruction_Services.product_search_service import ProductSearchService
+from app.schemas.Ecommerce.products import ProductResponse
+from app.services.Ecommerce.product_search_service import ProductSearchService
 
 product_search_route = APIRouter()
 

@@ -1,8 +1,8 @@
 from pydantic import BaseModel, Field
 from datetime import datetime
 from typing import Optional
-from app.schemas.contruction_tools.categories import CategoryResponse
-from app.schemas.contruction_tools.product_image import ProductImageResponse
+from app.schemas.Ecommerce.categories import CategoryResponse
+from app.schemas.Ecommerce.product_image import ProductImageResponse
 
 
 # --- Base ---

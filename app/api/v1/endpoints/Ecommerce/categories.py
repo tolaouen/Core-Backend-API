@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List
 from app.databases.db import get_db
-from app.schemas.contruction_tools.categories import CategoryCreate, CategoryResponse, CategoryUpdate, CategoryWithRelationsResponse
-from app.services.Contruction_Services.categories_services import CategoryServices
+from app.schemas.Ecommerce.categories import CategoryCreate, CategoryResponse, CategoryUpdate, CategoryWithRelationsResponse
+from app.services.Ecommerce.categories_services import CategoryServices
 from app.utils.response import sanitize_error_message, ErrorCode
 
 category_route = APIRouter()

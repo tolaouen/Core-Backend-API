@@ -3,8 +3,8 @@ from fastapi import APIRouter, status, Depends, HTTPException, File, UploadFile,
 from sqlalchemy.orm import Session
 
 from app.databases.db import get_db
-from app.schemas.contruction_tools.products import ProductBase, ProductCreate, ProductUpdate, ProductWithRelationsResponse
-from app.services.Contruction_Services.product_services import ProductServices
+from app.schemas.Ecommerce.products import ProductBase, ProductCreate, ProductUpdate, ProductWithRelationsResponse
+from app.services.Ecommerce.product_services import ProductServices
 from app.utils.response import sanitize_error_message, ErrorCode
 
 

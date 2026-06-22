@@ -3,8 +3,8 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from app.databases.db import get_db
-from app.schemas.contruction_tools.payments import PaymentCreate, PaymentResponse, PaymentUpdate
-from app.services.Contruction_Services.payment_services import PaymentServices
+from app.schemas.Ecommerce.payments import PaymentCreate, PaymentResponse, PaymentUpdate
+from app.services.Ecommerce.payment_services import PaymentServices
 from app.utils.response import sanitize_error_message, ErrorCode
 
 payment_route = APIRouter()

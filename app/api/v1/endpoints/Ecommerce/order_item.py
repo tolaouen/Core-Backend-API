@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List
 from app.databases.db import get_db
-from app.schemas.contruction_tools.order_items import OrderItemCreate, OrderItemUpdate, OrderItemResponse
-from app.services.Contruction_Services.order_item_services import OrderItemServices
+from app.schemas.Ecommerce.order_items import OrderItemCreate, OrderItemUpdate, OrderItemResponse
+from app.services.Ecommerce.order_item_services import OrderItemServices
 from app.utils.response import sanitize_error_message, ErrorCode
 
 order_item_route = APIRouter()

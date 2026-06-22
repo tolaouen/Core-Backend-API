@@ -9,10 +9,10 @@ from app.services.Booking_Service.resort_services import ResortServices
 from app.services.Booking_Service.tour_services import TourServices
 
 
-from app.services.Contruction_Services.categories_services import CategoryServices
-from app.services.Contruction_Services.order_item_services import OrderItemServices
-from app.services.Contruction_Services.order_services import OrderServices
-from app.services.Contruction_Services.payment_services import PaymentServices
-from app.services.Contruction_Services.product_image_services import ProductImageServices
-from app.services.Contruction_Services.product_services import ProductServices
-from app.services.Contruction_Services.banner_services import BannerServices
+from app.services.Ecommerce.categories_services import CategoryServices
+from app.services.Ecommerce.order_item_services import OrderItemServices
+from app.services.Ecommerce.order_services import OrderServices
+from app.services.Ecommerce.payment_services import PaymentServices
+from app.services.Ecommerce.product_image_services import ProductImageServices
+from app.services.Ecommerce.product_services import ProductServices
+from app.services.Ecommerce.banner_services import BannerServices

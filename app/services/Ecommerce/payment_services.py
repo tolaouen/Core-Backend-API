@@ -1,8 +1,8 @@
 from typing import List, Optional
 from sqlalchemy.orm import Session
-from app.models.contruction_tools.payments import Payment
-from app.models.contruction_tools.orders import Order
-from app.schemas.contruction_tools.payments import PaymentBase, PaymentCreate, PaymentResponse, PaymentUpdate, PaymentWithRelationsResponse
+from app.models.Ecommerce.payments import Payment
+from app.models.Ecommerce.orders import Order
+from app.schemas.Ecommerce.payments import PaymentBase, PaymentCreate, PaymentResponse, PaymentUpdate, PaymentWithRelationsResponse
 
 class PaymentServices:
     def __init__(self, db: Session):

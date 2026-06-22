@@ -4,8 +4,8 @@ from sqlalchemy.exc import IntegrityError
 from typing import List, Optional, Tuple
 from fastapi import UploadFile
 from sqlalchemy.orm import Session
-from app.models.contruction_tools.banners import Banner
-from app.schemas.contruction_tools.banners import BannerBase, BannerCreate, BannerUpdate, BannerRead
+from app.models.Ecommerce.banners import Banner
+from app.schemas.Ecommerce.banners import BannerBase, BannerCreate, BannerUpdate, BannerRead
 
 
 class BannerServices:

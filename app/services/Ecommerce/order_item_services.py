@@ -1,10 +1,10 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from typing import List, Optional
-from app.models.contruction_tools.order_items import OrderItem
-from app.models.contruction_tools.orders import Order
-from app.models.contruction_tools.products import Product
-from app.schemas.contruction_tools.order_items import OrderItemCreate, OrderItemUpdate
+from app.models.Ecommerce.order_items import OrderItem
+from app.models.Ecommerce.orders import Order
+from app.models.Ecommerce.products import Product
+from app.schemas.Ecommerce.order_items import OrderItemCreate, OrderItemUpdate
 
 class OrderItemServices:
     def __init__(self, db: Session):

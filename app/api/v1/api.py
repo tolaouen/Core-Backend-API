@@ -14,14 +14,14 @@ from app.api.v1.endpoints.Booking_API import locations_route
 
 # Contruction Endpoint
 
-from app.api.v1.endpoints.Contruction import categories
-from app.api.v1.endpoints.Contruction import order_item
-from app.api.v1.endpoints.Contruction import orders
-from app.api.v1.endpoints.Contruction import payments
-from app.api.v1.endpoints.Contruction import product_image
-from app.api.v1.endpoints.Contruction import products
-from app.api.v1.endpoints.Contruction import product_search
-from app.api.v1.endpoints.Contruction import banners
+from app.api.v1.endpoints.Ecommerce import categories
+from app.api.v1.endpoints.Ecommerce import order_item
+from app.api.v1.endpoints.Ecommerce import orders
+from app.api.v1.endpoints.Ecommerce import payments
+from app.api.v1.endpoints.Ecommerce import product_image
+from app.api.v1.endpoints.Ecommerce import products
+from app.api.v1.endpoints.Ecommerce import product_search
+from app.api.v1.endpoints.Ecommerce import banners
 
 
 
