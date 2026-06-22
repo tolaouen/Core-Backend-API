@@ -3,8 +3,8 @@ from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.databases.db import get_db
 
-from app.services.Contruction_Services.banner_services import BannerServices
-from app.schemas.contruction_tools.banners import BannerRead, BannerBase
+from app.services.Ecommerce.banner_services import BannerServices
+from app.schemas.Ecommerce.banners import BannerRead, BannerBase
 
 banner_route = APIRouter()
 

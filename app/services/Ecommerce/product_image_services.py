@@ -1,7 +1,7 @@
 from typing import List, Optional 
 from sqlalchemy.orm import Session
-from app.models.contruction_tools.product_image import ProductImage
-from app.schemas.contruction_tools.product_image import ProductImageCreate, ProductImageBase, ProductImageResponse, ProductImageUpdate, ProductImageWithRelationsResponse
+from app.models.Ecommerce.product_image import ProductImage
+from app.schemas.Ecommerce.product_image import ProductImageCreate, ProductImageBase, ProductImageResponse, ProductImageUpdate, ProductImageWithRelationsResponse
 
 class ProductImageServices:
     def __init__(self, db: Session):

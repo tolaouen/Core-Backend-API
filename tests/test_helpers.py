@@ -2,8 +2,8 @@ from datetime import datetime
 from sqlalchemy import Text
 
 from app.utils.helpers import generate_reference, get_current_time
-from app.models.contruction_tools.product_image import ProductImage
-from app.schemas.contruction_tools.product_image import ProductImageBase
+from app.models.Ecommerce.product_image import ProductImage
+from app.schemas.Ecommerce.product_image import ProductImageBase
 
 
 def test_get_current_time_returns_datetime():

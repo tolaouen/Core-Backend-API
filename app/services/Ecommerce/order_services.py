@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
 from typing import List, Optional
-from app.models.contruction_tools.orders import Order
+from app.models.Ecommerce.orders import Order
 from app.models.admins.users import User
-from app.schemas.contruction_tools.orders import OrderBase, OrderCreate, OrderResponse, OrderUpdate, OrderWithRelationsResponse
+from app.schemas.Ecommerce.orders import OrderBase, OrderCreate, OrderResponse, OrderUpdate, OrderWithRelationsResponse
 
 class OrderServices:
     def __init__(self, db: Session):

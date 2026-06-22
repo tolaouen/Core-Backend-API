@@ -1,7 +1,7 @@
 from typing import Optional
 from sqlalchemy import or_, String
 from sqlalchemy.orm import Session
-from app.models.contruction_tools.products import Product
+from app.models.Ecommerce.products import Product
 
 class ProductSearchService:
     def __init__(self, db: Session):

@@ -1,8 +1,8 @@
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 from typing import List, Optional
-from app.models.contruction_tools.categories import Categories
-from app.schemas.contruction_tools.categories import CategoryCreate, CategoryUpdate
+from app.models.Ecommerce.categories import Categories
+from app.schemas.Ecommerce.categories import CategoryCreate, CategoryUpdate
 
 
 class CategoryServices:
