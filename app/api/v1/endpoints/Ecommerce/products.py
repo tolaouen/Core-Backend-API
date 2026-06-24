@@ -19,6 +19,7 @@ async def create_product_endpoint(
     stock: int = Form(...),
     is_popular: int = Form(...),
     category_id: int = Form(...),
+    size: str = Form(...),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
 ):
@@ -33,6 +34,7 @@ async def create_product_endpoint(
             stock=stock,
             is_popular=is_popular,
             category_id=category_id,
+            size=size,
             image=image
         )
     except ValueError as e:
@@ -68,6 +70,7 @@ async def update_product_endpoint(
     is_popular: Optional[bool] = Form(False),
     stock: Optional[int] = Form(None),
     category_id: Optional[int] = Form(None),
+    size: Optional[str] = Form(None),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
 ):
@@ -83,6 +86,7 @@ async def update_product_endpoint(
             is_popular=is_popular,
             stock=stock,
             category_id=category_id,
+            size=size,
             image=image
         )
     except ValueError as e:
@@ -102,6 +106,7 @@ async def patch_product_endpoint(
     stock: Optional[int] = Form(None),
     is_popular: Optional[bool] = Form(False),
     category_id: Optional[int] = Form(None),
+    size: Optional[str] = Form(None),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
 ):
@@ -116,6 +121,7 @@ async def patch_product_endpoint(
             is_rating=is_rating,
             is_popular=is_popular,
             stock=stock,
+            size=size,
             category_id=category_id,
             image=image
         )

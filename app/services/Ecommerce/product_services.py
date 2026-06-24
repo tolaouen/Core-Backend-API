@@ -35,6 +35,7 @@ class ProductServices:
         stock: int,
         category_id: int,
         is_popular: bool,
+        size: str,
         image: Optional[UploadFile] = None,
     ) -> Product:
 
@@ -65,6 +66,7 @@ class ProductServices:
             is_rating=is_rating,
             stock=stock,
             is_popular=is_popular,
+            size=size,
             image=image_str,
         )
 
@@ -89,7 +91,8 @@ class ProductServices:
         is_rating: Optional[float] = None,
         stock: Optional[int] = None,
         category_id: Optional[int] = None, 
-        is_popular: Optional[bool] = False,      
+        is_popular: Optional[bool] = None,
+        size: Optional[str] = None,      
         image: Optional[UploadFile] = None,
     ) -> Product:
 
@@ -125,6 +128,7 @@ class ProductServices:
             "is_rating": is_rating,
             "stock": stock,
             "is_popular": is_popular,
+            "size": size,
         }
 
         for field, value in product_fields.items():
@@ -158,6 +162,7 @@ class ProductServices:
             "is_rating": db_product.is_rating,
             "stock": db_product.stock,
             "is_popular": db_product.is_popular,
+            "size": db_product.size,
             "image": db_product.image,
             "category_id": db_product.category_id,
             "created_at": db_product.created_at,

@@ -12,13 +12,15 @@ class ProductBase(BaseModel):
     price: float = Field(..., gt=0)
     is_rating: float = Field(..., ge=0)
     stock: int = Field(..., ge=0)
-    image: str
+    image: Optional[str] = None
     description: str = Field(..., max_length=120)
     category_id: Optional[int] = None
     is_popular: bool = False
+    size: Optional[str] = Field(None, max_length=60)
 
 class ProductCreate(ProductBase):
-    pass
+    image: str  # Required for creation
+    size: str = Field(..., max_length=60)  # Required for creation
 
 class ProductUpdate(BaseModel):
     code: Optional[str] = Field(None, max_length=60)
@@ -29,7 +31,8 @@ class ProductUpdate(BaseModel):
     stock: Optional[int] = Field(None, ge=0)
     image: Optional[str] = None
     category_id: Optional[int] = None
-    is_popular: Optional[bool] = False
+    is_popular: Optional[bool] = None
+    size: Optional[str] = Field(None, max_length=60)
 
 class ProductResponse(ProductBase):
     id: int
@@ -42,7 +45,7 @@ class ProductResponse(ProductBase):
 # --- Response with relations ---
 class ProductWithRelationsResponse(ProductResponse):
     category: Optional[CategoryResponse] = None
-    product_images: Optional[list[ProductImageResponse]] = []
+    product_images: Optional[list[ProductImageResponse]] = None
 
     class Config:
         from_attributes = True

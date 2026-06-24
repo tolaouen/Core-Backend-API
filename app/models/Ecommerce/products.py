@@ -15,9 +15,10 @@ class Product(Base):
     description = Column(String(120), nullable=False)
     stock = Column(Integer, default=None, nullable=False)
     image = Column(Text, default=None, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow())
+    created_at = Column(DateTime, default=datetime.utcnow)
     is_popular = Column(Boolean, default=False)
     is_rating = Column(Float, default=None, nullable=False)
+    size = Column(String(60), nullable=False)
 
     category = relationship("Categories", back_populates="products")
     order_items = relationship("OrderItem", back_populates="product")
