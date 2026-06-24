@@ -128,33 +128,13 @@ def ensure_schema_compatibility() -> None:
                     """
                     ALTER TABLE products
                     ADD COLUMN IF NOT EXISTS is_rating FLOAT NOT NULL DEFAULT 0.0,
-                    ADD COLUMN IF NOT EXISTS is_popular BOOLEAN NOT NULL DEFAULT false
+                    ADD COLUMN IF NOT EXISTS is_popular BOOLEAN NOT NULL DEFAULT false,
+                    ADD COLUMN IF NOT EXISTS size VARCHAR(60) NULL
                     """
                 )
             )
         product_image_table = conn.execute(text("SELECT to_regclass('public.product_image')")).scalar()
         if product_image_table is not None:
-            image_url_column = conn.execute(
-                text(
-                    """
-                    SELECT 1
-                    FROM information_schema.columns
-                    WHERE table_schema = 'public'
-                      AND table_name = 'product_image'
-                      AND column_name = 'image_url'
-                    """
-                )
-            ).scalar()
-            if image_url_column is not None:
-                conn.execute(
-                    text(
-                        """
-                        ALTER TABLE product_image
-                        RENAME COLUMN image_url TO sub_image
-                        """
-                    )
-                )
-
             sub_image_column = conn.execute(
                 text(
                     """
