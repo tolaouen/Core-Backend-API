@@ -129,10 +129,56 @@ def ensure_schema_compatibility() -> None:
                     ALTER TABLE products
                     ADD COLUMN IF NOT EXISTS is_rating FLOAT NOT NULL DEFAULT 0.0,
                     ADD COLUMN IF NOT EXISTS is_popular BOOLEAN NOT NULL DEFAULT false,
-                    ADD COLUMN IF NOT EXISTS size VARCHAR(60) NULL
+                    ADD COLUMN IF NOT EXISTS size VARCHAR(60)[] NULL
                     """
                 )
             )
+
+            size_column = conn.execute(
+                text(
+                    """
+                    SELECT udt_name, is_nullable
+                    FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'products'
+                      AND column_name = 'size'
+                    """
+                )
+            ).first()
+
+            if size_column is not None and size_column.udt_name != "_varchar":
+                conn.execute(
+                    text(
+                        """
+                        ALTER TABLE products
+                        ALTER COLUMN size TYPE VARCHAR(60)[]
+                        USING CASE
+                            WHEN size IS NULL THEN '{}'::VARCHAR(60)[]
+                            ELSE ARRAY[size::VARCHAR(60)]
+                        END
+                        """
+                    )
+                )
+
+            if size_column is not None:
+                conn.execute(text("UPDATE products SET size = '{}'::VARCHAR(60)[] WHERE size IS NULL"))
+                conn.execute(
+                    text(
+                        """
+                        ALTER TABLE products
+                        ALTER COLUMN size SET DEFAULT '{}'::VARCHAR(60)[]
+                        """
+                    )
+                )
+                if size_column.is_nullable == "YES":
+                    conn.execute(
+                        text(
+                            """
+                            ALTER TABLE products
+                            ALTER COLUMN size SET NOT NULL
+                            """
+                        )
+                    )
         product_image_table = conn.execute(text("SELECT to_regclass('public.product_image')")).scalar()
         if product_image_table is not None:
             sub_image_column = conn.execute(
