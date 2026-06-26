@@ -35,7 +35,7 @@ class ProductServices:
         stock: int,
         category_id: int,
         is_popular: bool,
-        size: str,
+        size: list[str],
         image: Optional[UploadFile] = None,
     ) -> Product:
 
@@ -92,7 +92,7 @@ class ProductServices:
         stock: Optional[int] = None,
         category_id: Optional[int] = None, 
         is_popular: Optional[bool] = None,
-        size: Optional[str] = None,      
+        size: Optional[list[str]] = None,      
         image: Optional[UploadFile] = None,
     ) -> Product:
 

@@ -1,4 +1,5 @@
 from sqlalchemy import Column, String, Integer, DateTime, Text, ForeignKey, Float, Boolean
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from app.databases.db import Base
@@ -18,7 +19,7 @@ class Product(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     is_popular = Column(Boolean, default=False)
     is_rating = Column(Float, default=None, nullable=False)
-    size = Column(String(60), nullable=False)
+    size = Column(ARRAY(String(60)), nullable=False)
 
     category = relationship("Categories", back_populates="products")
     order_items = relationship("OrderItem", back_populates="product")

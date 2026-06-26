@@ -16,11 +16,11 @@ class ProductBase(BaseModel):
     description: str = Field(..., max_length=120)
     category_id: Optional[int] = None
     is_popular: bool = False
-    size: Optional[str] = Field(None, max_length=60)
+    size: Optional[list[str]] = Field(None, max_length=60)
 
 class ProductCreate(ProductBase):
     image: str  # Required for creation
-    size: str = Field(..., max_length=60)  # Required for creation
+    size: list[str] = Field(..., max_length=60)  # Required for creation
 
 class ProductUpdate(BaseModel):
     code: Optional[str] = Field(None, max_length=60)
@@ -32,7 +32,7 @@ class ProductUpdate(BaseModel):
     image: Optional[str] = None
     category_id: Optional[int] = None
     is_popular: Optional[bool] = None
-    size: Optional[str] = Field(None, max_length=60)
+    size: Optional[list[str]] = Field(None, max_length=60)
 
 class ProductResponse(ProductBase):
     id: int
