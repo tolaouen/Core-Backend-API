@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     DATABASE_URL: Optional[str] = Field(default=None, env="DATABASE_URL")
 
     DEBUG: bool = Field(default=False, env="DEBUG")
-    ENVIRONMENT: str = Field(default=None, env="ENVIRONMENT")
+    ENVIRONMENT: Optional[str] = Field(default=None, env="ENVIRONMENT")
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod                                     

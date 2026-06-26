@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Optional, Union
 from fastapi import APIRouter, status, Depends, HTTPException, File, UploadFile, Form
 from sqlalchemy.orm import Session
 
@@ -19,10 +19,12 @@ async def create_product_endpoint(
     stock: int = Form(...),
     is_popular: int = Form(...),
     category_id: int = Form(...),
-    size: List[str] = Form(...),
+    size: Union[str, List[str]] = Form(...),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
 ):
+    from app.utils.helpers import parse_form_array
+    parsed_size = parse_form_array(size)
     service = ProductServices(db)
     try:
         return await service.create_product(
@@ -34,7 +36,7 @@ async def create_product_endpoint(
             stock=stock,
             is_popular=is_popular,
             category_id=category_id,
-            size=size,
+            size=parsed_size,
             image=image
         )
     except ValueError as e:
@@ -70,10 +72,12 @@ async def update_product_endpoint(
     is_popular: Optional[bool] = Form(False),
     stock: Optional[int] = Form(None),
     category_id: Optional[int] = Form(None),
-    size: Optional[List[str]] = Form(None),
+    size: Optional[Union[str, List[str]]] = Form(None),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
 ):
+    from app.utils.helpers import parse_form_array
+    parsed_size = parse_form_array(size) if size is not None else None
     service = ProductServices(db)
     try:
         return await service.update_product(
@@ -86,7 +90,7 @@ async def update_product_endpoint(
             is_popular=is_popular,
             stock=stock,
             category_id=category_id,
-            size=size,
+            size=parsed_size,
             image=image
         )
     except ValueError as e:
@@ -106,10 +110,12 @@ async def patch_product_endpoint(
     stock: Optional[int] = Form(None),
     is_popular: Optional[bool] = Form(False),
     category_id: Optional[int] = Form(None),
-    size: Optional[List[str]] = Form(None),
+    size: Optional[Union[str, List[str]]] = Form(None),
     image: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db)
 ):
+    from app.utils.helpers import parse_form_array
+    parsed_size = parse_form_array(size) if size is not None else None
     service = ProductServices(db)
     try:
         return await service.update_product(
@@ -121,7 +127,7 @@ async def patch_product_endpoint(
             is_rating=is_rating,
             is_popular=is_popular,
             stock=stock,
-            size=size,
+            size=parsed_size,
             category_id=category_id,
             image=image
         )
